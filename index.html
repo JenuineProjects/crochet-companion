@@ -1,0 +1,1924 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Crochet Companion</title>
+<style>
+/* ===== CSS Reset & Base ===== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --primary: #b5838d;
+  --primary-light: #e8c4c8;
+  --primary-dark: #8a5a64;
+  --accent: #f4a261;
+  --accent-light: #fde8d0;
+  --bg: #fdf6f0;
+  --bg-card: #ffffff;
+  --text: #3d3d3d;
+  --text-light: #7a7a7a;
+  --border: #e8ddd5;
+  --success: #6a9f7d;
+  --info: #7cafc4;
+  --warning: #e9c46a;
+  --shadow: 0 2px 12px rgba(0,0,0,0.08);
+  --shadow-hover: 0 6px 24px rgba(0,0,0,0.12);
+  --radius: 16px;
+  --radius-sm: 10px;
+  --transition: 0.25s ease;
+  --max-width: 1200px;
+  --nav-height: 64px;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  min-height: 100vh;
+  padding-bottom: 80px;
+}
+
+/* ===== Top Header ===== */
+.app-header {
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+  color: white;
+  padding: 16px 20px;
+  text-align: center;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+}
+.app-header h1 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+.app-header h1 .icon { margin-right: 6px; }
+.app-header p {
+  font-size: 0.8rem;
+  opacity: 0.85;
+  margin-top: 2px;
+}
+
+/* ===== Bottom Navigation ===== */
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: var(--bg-card);
+  border-top: 1px solid var(--border);
+  display: flex;
+  justify-content: space-around;
+  padding: 6px 0 env(safe-area-inset-bottom, 8px);
+  z-index: 100;
+  box-shadow: 0 -2px 10px rgba(0,0,0,0.06);
+}
+.nav-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 6px 12px;
+  border: none;
+  background: none;
+  color: var(--text-light);
+  font-size: 0.65rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: color var(--transition);
+  position: relative;
+}
+.nav-btn .nav-icon { font-size: 1.4rem; }
+.nav-btn.active { color: var(--primary); }
+.nav-btn.active::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 30px;
+  height: 3px;
+  background: var(--primary);
+  border-radius: 0 0 4px 4px;
+}
+.nav-badge {
+  position: absolute;
+  top: 2px;
+  right: 4px;
+  background: var(--accent);
+  color: white;
+  font-size: 0.55rem;
+  min-width: 16px;
+  height: 16px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+}
+
+/* ===== Page Sections ===== */
+.page { display: none; padding: 16px; max-width: var(--max-width); margin: 0 auto; }
+.page.active { display: block; }
+
+/* ===== Search & Filters ===== */
+.search-section { margin-bottom: 16px; }
+.search-bar {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.search-bar input {
+  flex: 1;
+  padding: 12px 16px;
+  border: 2px solid var(--border);
+  border-radius: var(--radius);
+  font-size: 0.95rem;
+  background: var(--bg-card);
+  transition: border-color var(--transition);
+  outline: none;
+}
+.search-bar input:focus { border-color: var(--primary); }
+
+.filter-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.filter-select {
+  padding: 8px 12px;
+  border: 2px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg-card);
+  font-size: 0.8rem;
+  color: var(--text);
+  cursor: pointer;
+  outline: none;
+  transition: border-color var(--transition);
+  flex: 1;
+  min-width: 120px;
+}
+.filter-select:focus { border-color: var(--primary); }
+
+/* ===== Category Chips ===== */
+.category-chips {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 4px 0 12px;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+.category-chips::-webkit-scrollbar { display: none; }
+.chip {
+  padding: 8px 16px;
+  border-radius: 24px;
+  border: 2px solid var(--border);
+  background: var(--bg-card);
+  font-size: 0.8rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: all var(--transition);
+}
+.chip:hover, .chip.active {
+  background: var(--primary);
+  color: white;
+  border-color: var(--primary);
+}
+
+/* ===== Pattern Cards Grid ===== */
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 16px;
+}
+
+.pattern-card {
+  background: var(--bg-card);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  transition: transform var(--transition), box-shadow var(--transition);
+  cursor: pointer;
+}
+.pattern-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-hover);
+}
+
+.card-image {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 4rem;
+  position: relative;
+}
+
+.card-body { padding: 14px; }
+.card-body h3 {
+  font-size: 1rem;
+  margin-bottom: 4px;
+  color: var(--text);
+}
+.card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+.badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 12px;
+  font-size: 0.7rem;
+  font-weight: 600;
+}
+.badge-category { background: var(--primary-light); color: var(--primary-dark); }
+.badge-difficulty-beginner { background: #d4edda; color: #2d6a4f; }
+.badge-difficulty-intermediate { background: #fff3cd; color: #856404; }
+.badge-difficulty-advanced { background: #f8d7da; color: #842029; }
+.badge-time { background: var(--accent-light); color: #c07230; }
+
+.card-desc {
+  font-size: 0.82rem;
+  color: var(--text-light);
+  margin-bottom: 10px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.card-details {
+  font-size: 0.75rem;
+  color: var(--text-light);
+  margin-bottom: 10px;
+}
+.card-details span { margin-right: 12px; }
+
+.card-actions {
+  display: flex;
+  gap: 6px;
+}
+.card-actions button { flex: 1; }
+
+/* ===== Buttons ===== */
+.btn {
+  padding: 8px 14px;
+  border: none;
+  border-radius: var(--radius-sm);
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+.btn-primary { background: var(--primary); color: white; }
+.btn-primary:hover { background: var(--primary-dark); }
+.btn-secondary { background: var(--accent-light); color: var(--accent); border: 1px solid var(--accent); }
+.btn-secondary:hover { background: var(--accent); color: white; }
+.btn-outline { background: transparent; color: var(--primary); border: 1.5px solid var(--primary); }
+.btn-outline:hover { background: var(--primary); color: white; }
+.btn-success { background: var(--success); color: white; }
+.btn-success:hover { background: #5a8a6b; }
+.btn-small { padding: 5px 10px; font-size: 0.72rem; }
+.btn-fav.active { background: #ff6b81; color: white; border-color: #ff6b81; }
+
+/* ===== Modal ===== */
+.modal-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  z-index: 200;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 20px;
+  overflow-y: auto;
+}
+.modal-overlay.show { display: flex; }
+.modal {
+  background: var(--bg-card);
+  border-radius: var(--radius);
+  max-width: 750px;
+  width: 100%;
+  margin: 20px auto;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 12px 40px rgba(0,0,0,0.2);
+}
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  background: var(--bg-card);
+  z-index: 1;
+}
+.modal-header h2 { font-size: 1.1rem; }
+.modal-close {
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+  color: var(--text-light);
+  padding: 4px 8px;
+  border-radius: 8px;
+}
+.modal-close:hover { background: var(--bg); }
+.modal-body { padding: 20px; }
+
+.modal-image {
+  width: 100%;
+  height: 280px;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 5rem;
+  margin-bottom: 16px;
+}
+
+.modal-section {
+  margin-bottom: 20px;
+}
+.modal-section h3 {
+  font-size: 0.95rem;
+  color: var(--primary-dark);
+  margin-bottom: 8px;
+  padding-bottom: 4px;
+  border-bottom: 2px solid var(--primary-light);
+}
+
+.abbrev-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 6px;
+}
+.abbrev-item {
+  display: flex;
+  gap: 8px;
+  padding: 6px 10px;
+  background: var(--bg);
+  border-radius: 8px;
+  font-size: 0.8rem;
+}
+.abbrev-item strong { color: var(--primary-dark); min-width: 40px; }
+
+.materials-list {
+  list-style: none;
+}
+.materials-list li {
+  padding: 6px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.85rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.materials-list li:last-child { border-bottom: none; }
+
+.step-item {
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+}
+.step-item:last-child { border-bottom: none; }
+.step-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+.step-check {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 2px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: all var(--transition);
+  font-size: 0.75rem;
+}
+.step-check.done {
+  background: var(--success);
+  border-color: var(--success);
+  color: white;
+}
+.step-label { font-size: 0.85rem; font-weight: 500; }
+.step-label.done { text-decoration: line-through; color: var(--text-light); }
+.step-text {
+  margin-left: 30px;
+  font-size: 0.82rem;
+  color: var(--text-light);
+  margin-top: 4px;
+  line-height: 1.6;
+  white-space: pre-line;
+}
+
+.project-status-select {
+  padding: 8px 14px;
+  border: 2px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-size: 0.85rem;
+  cursor: pointer;
+  outline: none;
+}
+
+.notes-area {
+  width: 100%;
+  min-height: 80px;
+  padding: 12px;
+  border: 2px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-size: 0.85rem;
+  font-family: inherit;
+  resize: vertical;
+  outline: none;
+  transition: border-color var(--transition);
+}
+.notes-area:focus { border-color: var(--primary); }
+
+.modal-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+
+/* ===== My Projects Page ===== */
+.project-card {
+  background: var(--bg-card);
+  border-radius: var(--radius);
+  padding: 16px;
+  box-shadow: var(--shadow);
+  margin-bottom: 12px;
+}
+.project-card h3 { font-size: 1rem; margin-bottom: 6px; }
+.progress-bar {
+  height: 8px;
+  background: var(--border);
+  border-radius: 4px;
+  overflow: hidden;
+  margin: 8px 0;
+}
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--success), #8ecf9d);
+  border-radius: 4px;
+  transition: width 0.5s ease;
+}
+.project-meta {
+  font-size: 0.8rem;
+  color: var(--text-light);
+  margin-bottom: 8px;
+}
+
+/* ===== Materials Page ===== */
+.material-group {
+  background: var(--bg-card);
+  border-radius: var(--radius);
+  padding: 16px;
+  box-shadow: var(--shadow);
+  margin-bottom: 12px;
+}
+.material-group h3 {
+  font-size: 0.95rem;
+  margin-bottom: 10px;
+  color: var(--primary-dark);
+}
+.material-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.85rem;
+}
+.material-item:last-child { border-bottom: none; }
+.material-owned {
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  transition: all var(--transition);
+}
+.material-owned.yes { background: #d4edda; color: #2d6a4f; }
+.material-owned.no { background: #f8d7da; color: #842029; }
+
+/* ===== Empty States ===== */
+.empty-state {
+  text-align: center;
+  padding: 60px 20px;
+  color: var(--text-light);
+}
+.empty-state .empty-icon { font-size: 3rem; margin-bottom: 12px; }
+.empty-state p { font-size: 0.9rem; }
+
+/* ===== Section Title ===== */
+.section-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-bottom: 14px;
+  color: var(--text);
+}
+
+/* ===== Shopping Summary ===== */
+.shopping-summary {
+  background: linear-gradient(135deg, var(--accent-light), #fff8f0);
+  border: 2px solid var(--accent);
+  border-radius: var(--radius);
+  padding: 16px;
+  margin-bottom: 16px;
+}
+.shopping-summary h3 {
+  color: var(--accent);
+  font-size: 0.95rem;
+  margin-bottom: 8px;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 600px) {
+  .cards-grid {
+    grid-template-columns: 1fr;
+  }
+  .filter-row {
+    flex-direction: column;
+  }
+  .modal { margin: 10px; }
+  .modal-body { padding: 14px; }
+  .card-image { height: 160px; }
+}
+@media (min-width: 601px) and (max-width: 900px) {
+  .cards-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- ===== App Header ===== -->
+<header class="app-header">
+  <h1><span class="icon">🧶</span>Crochet Companion</h1>
+  <p>Your cozy pattern library &amp; project planner</p>
+</header>
+
+<!-- ===== Browse Page ===== -->
+<section id="page-browse" class="page active">
+  <div class="search-section">
+    <div class="search-bar">
+      <input type="text" id="searchInput" placeholder="Search patterns...">
+    </div>
+    <div class="filter-row">
+      <select class="filter-select" id="filterDifficulty">
+        <option value="">All Difficulties</option>
+        <option value="Beginner">Beginner</option>
+        <option value="Intermediate">Intermediate</option>
+        <option value="Advanced">Advanced</option>
+      </select>
+      <select class="filter-select" id="filterYarnWeight">
+        <option value="">All Yarn Weights</option>
+        <option value="DK">DK</option>
+        <option value="Worsted">Worsted</option>
+        <option value="Bulky">Bulky</option>
+        <option value="Super Bulky">Super Bulky</option>
+        <option value="Fingering">Fingering</option>
+      </select>
+      <select class="filter-select" id="filterTime">
+        <option value="">All Times</option>
+        <option value="1-3 hours">1-3 hours</option>
+        <option value="3-6 hours">3-6 hours</option>
+        <option value="6-12 hours">6-12 hours</option>
+        <option value="12+ hours">12+ hours</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="category-chips" id="categoryChips"></div>
+  <div class="cards-grid" id="browseGrid"></div>
+</section>
+
+<!-- ===== Favorites Page ===== -->
+<section id="page-favorites" class="page">
+  <h2 class="section-title">❤️ My Favorites</h2>
+  <div class="cards-grid" id="favoritesGrid"></div>
+  <div class="empty-state" id="favoritesEmpty" style="display:none;">
+    <div class="empty-icon">💕</div>
+    <p>No favorites yet! Browse patterns and tap the heart to save them here.</p>
+  </div>
+</section>
+
+<!-- ===== My Projects Page ===== -->
+<section id="page-projects" class="page">
+  <h2 class="section-title">📋 My Projects</h2>
+  <div id="projectsList"></div>
+  <div class="empty-state" id="projectsEmpty" style="display:none;">
+    <div class="empty-icon">🧵</div>
+    <p>No projects started yet! Add a pattern to your project planner to begin.</p>
+  </div>
+</section>
+
+<!-- ===== Materials Page ===== -->
+<section id="page-materials" class="page">
+  <h2 class="section-title">🛒 Materials List</h2>
+  <div id="shoppingSummary" class="shopping-summary" style="display:none;">
+    <h3>🛍️ Shopping Summary</h3>
+    <div id="shoppingItems"></div>
+  </div>
+  <div id="materialsList"></div>
+  <div class="empty-state" id="materialsEmpty" style="display:none;">
+    <div class="empty-icon">🧺</div>
+    <p>No materials to show. Start a project to see materials here.</p>
+  </div>
+</section>
+
+<!-- ===== Pattern Detail Modal ===== -->
+<div class="modal-overlay" id="patternModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h2 id="modalTitle"></h2>
+      <button class="modal-close" onclick="closeModal()">&times;</button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+
+<!-- ===== Bottom Navigation ===== -->
+<nav class="bottom-nav">
+  <button class="nav-btn active" data-page="browse">
+    <span class="nav-icon">📚</span>
+    Browse
+  </button>
+  <button class="nav-btn" data-page="favorites">
+    <span class="nav-icon">❤️</span>
+    Favorites
+    <span class="nav-badge" id="favBadge" style="display:none;">0</span>
+  </button>
+  <button class="nav-btn" data-page="projects">
+    <span class="nav-icon">📋</span>
+    Projects
+    <span class="nav-badge" id="projBadge" style="display:none;">0</span>
+  </button>
+  <button class="nav-btn" data-page="materials">
+    <span class="nav-icon">🛒</span>
+    Materials
+  </button>
+</nav>
+
+<script>
+/* =================================================================
+   CROCHET COMPANION — Main Application Script
+   ================================================================= */
+
+/* ----- Sample Pattern Data ----- */
+const PATTERNS = [
+  {
+    id: 1,
+    name: "Sunny the Bee",
+    category: "Amigurumi",
+    difficulty: "Beginner",
+    description: "An adorable bumble bee with striped body and tiny wings. Perfect first amigurumi project!",
+    estimatedTime: "3-6 hours",
+    hookSize: "3.5mm (E)",
+    yarnWeight: "DK",
+    yarnType: "Acrylic (yellow, black, white)",
+    emoji: "🐝",
+    color: "#FFD166",
+    materials: [
+      { item: "DK yarn — yellow", quantity: "50g" },
+      { item: "DK yarn — black", quantity: "25g" },
+      { item: "DK yarn — white", quantity: "15g" },
+      { item: "Safety eyes 8mm", quantity: "2" },
+      { item: "Polyester stuffing", quantity: "small bag" },
+      { item: "3.5mm crochet hook", quantity: "1" },
+      { item: "Yarn needle", quantity: "1" },
+      { item: "Stitch markers", quantity: "2" }
+    ],
+    abbreviations: [
+      { abbr: "ch", meaning: "Chain" },
+      { abbr: "sc", meaning: "Single crochet" },
+      { abbr: "inc", meaning: "Increase (2 sc in one stitch)" },
+      { abbr: "dec", meaning: "Invisible decrease" },
+      { abbr: "sl st", meaning: "Slip stitch" },
+      { abbr: "MR", meaning: "Magic ring" },
+      { abbr: "FO", meaning: "Fasten off" }
+    ],
+    steps: [
+      { title: "Body (Yellow — Rows 1-6)", text: "Row 1: With yellow yarn, MR, 6 sc into ring (6)\nRow 2: inc in each st around (12)\nRow 3: [sc 1, inc] x 6 (18)\nRow 4: [sc 2, inc] x 6 (24)\nRows 5-6: sc in each st around (24)" },
+      { title: "Body (Black Stripe — Rows 7-8)", text: "Switch to black yarn.\nRows 7-8: sc in each st around (24)" },
+      { title: "Body (Yellow Stripe — Rows 9-10)", text: "Switch to yellow yarn.\nRows 9-10: sc in each st around (24)" },
+      { title: "Body (Black Stripe — Rows 11-12)", text: "Switch to black yarn.\nRows 11-12: sc in each st around (24)\nInsert safety eyes between rows 5-6, about 6 stitches apart.\nStart stuffing the body." },
+      { title: "Body Decrease (Yellow — Rows 13-16)", text: "Switch to yellow yarn.\nRow 13: [sc 2, dec] x 6 (18)\nRow 14: sc in each st around (18)\nRow 15: [sc 1, dec] x 6 (12)\nRow 16: dec x 6 (6)\nFO, leave tail, sew closed. Finish stuffing before closing." },
+      { title: "Wings (make 2)", text: "With white yarn:\nRow 1: MR, 6 sc into ring (6)\nRow 2: inc in each st around (12)\nRow 3: [sc 1, inc] x 6 (18)\nRows 4-5: sc in each st around (18)\nFO, leave long tail for sewing. Flatten wings (don't stuff)." },
+      { title: "Assembly", text: "Sew wings to the top of the body at the first yellow stripe section, side by side.\nWeave in all ends. Optionally embroider a small smile with black yarn below the eyes.\nYour Sunny Bee is complete!" },
+      { title: "Tips", text: "Use stitch markers to keep track of round beginnings.\nStuff firmly but not too tight — the body should be squishy.\nFor a bigger bee, use worsted weight yarn and a 4mm hook." }
+    ]
+  },
+  {
+    id: 2,
+    name: "Coco the Bear",
+    category: "Amigurumi",
+    difficulty: "Beginner",
+    description: "A cuddly little bear with a bow tie. Simple construction makes it great for beginners.",
+    estimatedTime: "6-12 hours",
+    hookSize: "3.5mm (E)",
+    yarnWeight: "DK",
+    yarnType: "Cotton or acrylic (brown, cream, red)",
+    emoji: "🧸",
+    color: "#A0785A",
+    materials: [
+      { item: "DK yarn — brown", quantity: "80g" },
+      { item: "DK yarn — cream", quantity: "20g" },
+      { item: "DK yarn — red", quantity: "10g" },
+      { item: "Safety eyes 10mm", quantity: "2" },
+      { item: "Safety nose 12mm", quantity: "1" },
+      { item: "Polyester stuffing", quantity: "medium bag" },
+      { item: "3.5mm crochet hook", quantity: "1" },
+      { item: "Yarn needle", quantity: "1" }
+    ],
+    abbreviations: [
+      { abbr: "ch", meaning: "Chain" },
+      { abbr: "sc", meaning: "Single crochet" },
+      { abbr: "inc", meaning: "Increase (2 sc in one stitch)" },
+      { abbr: "dec", meaning: "Invisible decrease" },
+      { abbr: "MR", meaning: "Magic ring" },
+      { abbr: "FO", meaning: "Fasten off" }
+    ],
+    steps: [
+      { title: "Head (Brown)", text: "Row 1: MR, 6 sc (6)\nRow 2: inc x 6 (12)\nRow 3: [sc 1, inc] x 6 (18)\nRow 4: [sc 2, inc] x 6 (24)\nRow 5: [sc 3, inc] x 6 (30)\nRows 6-12: sc around (30)\nRow 13: [sc 3, dec] x 6 (24)\nRow 14: [sc 2, dec] x 6 (18)\nInsert eyes between rows 8-9, 8 sts apart. Add nose between eyes on row 10.\nStuff firmly.\nRow 15: [sc 1, dec] x 6 (12)\nRow 16: dec x 6 (6). FO, sew closed." },
+      { title: "Body (Brown)", text: "Row 1: MR, 6 sc (6)\nRow 2: inc x 6 (12)\nRow 3: [sc 1, inc] x 6 (18)\nRow 4: [sc 2, inc] x 6 (24)\nRows 5-12: sc around (24)\nRow 13: [sc 2, dec] x 6 (18)\nRow 14: [sc 1, dec] x 6 (12)\nStuff firmly.\nRow 15: dec x 6 (6). FO, leave long tail." },
+      { title: "Arms (make 2)", text: "Row 1: MR, 6 sc (6)\nRow 2: inc x 6 (12)\nRows 3-10: sc around (12)\nStuff lightly.\nRow 11: dec x 6 (6). FO, leave tail for sewing." },
+      { title: "Legs (make 2)", text: "Row 1: MR, 6 sc (6)\nRow 2: inc x 6 (12)\nRow 3: [sc 1, inc] x 6 (18)\nRows 4-6: sc around (18)\nRow 7: [sc 1, dec] x 6 (12)\nRows 8-12: sc around (12)\nStuff. FO, leave tail." },
+      { title: "Ears (make 2)", text: "With brown:\nRow 1: MR, 6 sc (6)\nRow 2: inc x 6 (12)\nRow 3: [sc 1, inc] x 6 (18)\nRows 4-5: sc around (18)\nFO, leave tail. With cream yarn, repeat rows 1-2 only for inner ear.\nSew inner ear to outer ear, then flatten." },
+      { title: "Muzzle (Cream)", text: "Row 1: MR, 6 sc (6)\nRow 2: inc x 6 (12)\nRow 3: [sc 1, inc] x 6 (18)\nRows 4-5: sc around (18)\nFO, leave tail. Sew to face below nose." },
+      { title: "Bow Tie (Red)", text: "Ch 12.\nRow 1: sc in 2nd ch from hook, sc across (11)\nRows 2-5: ch 1, turn, sc across (11)\nFO. Wrap center with red yarn to form bow shape. Attach to neck." },
+      { title: "Assembly", text: "Sew head to body.\nAttach arms at row 12 of body, on either side.\nAttach legs at bottom of body.\nSew ears to top of head, 6 sts apart.\nSew muzzle to face.\nAttach bow tie. Weave in all ends." }
+    ]
+  },
+  {
+    id: 3,
+    name: "Luna the Bunny",
+    category: "Amigurumi",
+    difficulty: "Intermediate",
+    description: "A sweet bunny with long floppy ears and a fluffy tail. Features intermediate shaping techniques.",
+    estimatedTime: "6-12 hours",
+    hookSize: "3.5mm (E)",
+    yarnWeight: "DK",
+    yarnType: "Cotton (lavender, white, pink)",
+    emoji: "🐰",
+    color: "#C8A2C8",
+    materials: [
+      { item: "DK cotton yarn — lavender", quantity: "100g" },
+      { item: "DK cotton yarn — white", quantity: "30g" },
+      { item: "DK cotton yarn — pink", quantity: "10g" },
+      { item: "Safety eyes 9mm", quantity: "2" },
+      { item: "Polyester stuffing", quantity: "medium bag" },
+      { item: "3.5mm crochet hook", quantity: "1" },
+      { item: "Yarn needle", quantity: "1" },
+      { item: "Stitch markers", quantity: "4" }
+    ],
+    abbreviations: [
+      { abbr: "ch", meaning: "Chain" },
+      { abbr: "sc", meaning: "Single crochet" },
+      { abbr: "hdc", meaning: "Half double crochet" },
+      { abbr: "inc", meaning: "Increase" },
+      { abbr: "dec", meaning: "Invisible decrease" },
+      { abbr: "MR", meaning: "Magic ring" },
+      { abbr: "BLO", meaning: "Back loop only" }
+    ],
+    steps: [
+      { title: "Head (Lavender)", text: "Row 1: MR, 6 sc (6)\nRow 2: inc x 6 (12)\nRow 3: [sc 1, inc] x 6 (18)\nRow 4: [sc 2, inc] x 6 (24)\nRow 5: [sc 3, inc] x 6 (30)\nRow 6: [sc 4, inc] x 6 (36)\nRows 7-14: sc around (36)\nRow 15: [sc 4, dec] x 6 (30)\nRow 16: [sc 3, dec] x 6 (24)\nInsert eyes between rows 9-10, 10 sts apart. Stuff.\nRow 17: [sc 2, dec] x 6 (18)\nRow 18: [sc 1, dec] x 6 (12)\nRow 19: dec x 6 (6). FO, sew closed." },
+      { title: "Body (Lavender)", text: "Row 1: MR, 6 sc (6)\nRow 2: inc x 6 (12)\nRow 3: [sc 1, inc] x 6 (18)\nRow 4: [sc 2, inc] x 6 (24)\nRow 5: [sc 3, inc] x 6 (30)\nRows 6-14: sc around (30)\nRow 15: [sc 3, dec] x 6 (24)\nRow 16: [sc 2, dec] x 6 (18)\nStuff firmly.\nRow 17: [sc 1, dec] x 6 (12)\nRow 18: dec x 6 (6). FO, leave tail." },
+      { title: "Ears (make 2 — Lavender + Pink inner)", text: "Outer ear (lavender):\nRow 1: MR, 6 sc (6)\nRow 2: inc x 6 (12)\nRow 3: [sc 1, inc] x 6 (18)\nRows 4-18: sc around (18)\nRow 19: [sc 1, dec] x 6 (12)\nFO, flatten, leave tail.\n\nInner ear (pink): repeat rows 1-3, then rows 4-16 only.\nFO, sew inner to outer ear." },
+      { title: "Arms & Legs", text: "Arms (make 2):\nRow 1: MR, 6 sc (6)\nRow 2: inc x 6 (12)\nRows 3-12: sc around (12)\nStuff lightly. FO.\n\nLegs (make 2):\nRow 1: MR, 6 sc (6)\nRow 2: inc x 6 (12)\nRow 3: [sc 1, inc] x 6 (18)\nRows 4-5: sc around (18)\nRow 6: [sc 1, dec] x 6 (12)\nRows 7-14: sc around (12)\nStuff. FO." },
+      { title: "Tail (White)", text: "Row 1: MR, 6 sc (6)\nRow 2: inc x 6 (12)\nRow 3: [sc 1, inc] x 6 (18)\nRows 4-6: sc around (18)\nRow 7: [sc 1, dec] x 6 (12)\nRow 8: dec x 6 (6)\nStuff into a round pom shape. FO." },
+      { title: "Assembly & Finishing", text: "Sew head to body.\nAttach ears to top of head, slightly tilted outward so they flop.\nSew arms at shoulder level.\nSew legs to base of body.\nAttach tail at back, low.\nEmbroider nose with pink yarn: 3 small horizontal stitches.\nEmbroider mouth with a V shape below nose.\nWeave in all ends." }
+    ]
+  },
+  {
+    id: 4,
+    name: "Tiny Mushroom Friends",
+    category: "Amigurumi",
+    difficulty: "Beginner",
+    description: "A set of three mini mushrooms with smiling faces. Quick and satisfying to make!",
+    estimatedTime: "1-3 hours",
+    hookSize: "3.0mm (D)",
+    yarnWeight: "DK",
+    yarnType: "Acrylic (red, white, brown, green)",
+    emoji: "🍄",
+    color: "#E74C3C",
+    materials: [
+      { item: "DK yarn — red", quantity: "20g" },
+      { item: "DK yarn — white", quantity: "25g" },
+      { item: "DK yarn — brown", quantity: "10g" },
+      { item: "Safety eyes 6mm", quantity: "6" },
+      { item: "Polyester stuffing", quantity: "small amount" },
+      { item: "3.0mm crochet hook", quantity: "1" },
+      { item: "Yarn needle", quantity: "1" }
+    ],
+    abbreviations: [
+      { abbr: "ch", meaning: "Chain" },
+      { abbr: "sc", meaning: "Single crochet" },
+      { abbr: "inc", meaning: "Increase" },
+      { abbr: "dec", meaning: "Invisible decrease" },
+      { abbr: "MR", meaning: "Magic ring" }
+    ],
+    steps: [
+      { title: "Mushroom Cap (Red)", text: "Row 1: MR, 6 sc (6)\nRow 2: inc x 6 (12)\nRow 3: [sc 1, inc] x 6 (18)\nRow 4: [sc 2, inc] x 6 (24)\nRows 5-7: sc around (24)\nRow 8: BLO sc around (24) — this creates the brim.\nFO, leave tail." },
+      { title: "Stem (White)", text: "Row 1: MR, 6 sc (6)\nRow 2: inc x 6 (12)\nRows 3-7: sc around (12)\nInsert eyes between rows 4-5.\nEmbroider a tiny smile.\nStuff gently.\nFO, leave tail." },
+      { title: "Spots (White, optional)", text: "Ch 2, 4 sc in 2nd ch from hook, sl st to join.\nFO, leave tail. Make 3-4 per mushroom.\nSew spots randomly on cap." },
+      { title: "Assembly", text: "Insert stem into cap opening.\nSew cap to stem securely.\nMake 2 more mushrooms in different sizes — adjust row counts for variety.\nArrange as a little mushroom family!" }
+    ]
+  },
+  {
+    id: 5,
+    name: "Oliver the Octopus",
+    category: "Amigurumi",
+    difficulty: "Intermediate",
+    description: "A cheerful octopus with eight curly tentacles. Great for practicing spirals and tentacle shaping.",
+    estimatedTime: "6-12 hours",
+    hookSize: "4.0mm (G)",
+    yarnWeight: "Worsted",
+    yarnType: "Acrylic (teal, white)",
+    emoji: "🐙",
+    color: "#2EC4B6",
+    materials: [
+      { item: "Worsted yarn — teal", quantity: "100g" },
+      { item: "Worsted yarn — white", quantity: "15g" },
+      { item: "Safety eyes 12mm", quantity: "2" },
+      { item: "Polyester stuffing", quantity: "medium bag" },
+      { item: "4.0mm crochet hook", quantity: "1" },
+      { item: "Yarn needle", quantity: "1" },
+      { item: "Stitch markers", quantity: "3" }
+    ],
+    abbreviations: [
+      { abbr: "ch", meaning: "Chain" },
+      { abbr: "sc", meaning: "Single crochet" },
+      { abbr: "hdc", meaning: "Half double crochet" },
+      { abbr: "dc", meaning: "Double crochet" },
+      { abbr: "inc", meaning: "Increase" },
+      { abbr: "dec", meaning: "Invisible decrease" },
+      { abbr: "MR", meaning: "Magic ring" }
+    ],
+    steps: [
+      { title: "Head (Teal)", text: "Row 1: MR, 6 sc (6)\nRow 2: inc x 6 (12)\nRow 3: [sc 1, inc] x 6 (18)\nRow 4: [sc 2, inc] x 6 (24)\nRow 5: [sc 3, inc] x 6 (30)\nRow 6: [sc 4, inc] x 6 (36)\nRows 7-16: sc around (36)\nRow 17: [sc 4, dec] x 6 (30)\nRow 18: [sc 3, dec] x 6 (24)\nInsert eyes between rows 10-11.\nStuff.\nRow 19: [sc 2, dec] x 6 (18)\nDo NOT close — leave open for tentacle attachment." },
+      { title: "Tentacles (make 8)", text: "Ch 36.\nRow 1: 3 dc in 3rd ch from hook, 3 dc in each ch across.\nThis creates a natural spiral/curl.\nFO, leave tail for sewing.\n\nThe tentacles will curl up on their own due to the triple dc in each chain." },
+      { title: "Assembly", text: "Space 8 tentacles evenly around the opening of the head.\nSew each tentacle securely.\nOnce all tentacles are attached, stuff a bit more if needed.\nSew the bottom closed if there are gaps.\nEmbroider a smile with white or black yarn.\nWeave in all ends." },
+      { title: "Tips", text: "For shorter tentacles, chain 25 instead of 36.\nTry different colors for each tentacle for a rainbow version!\nUse pipe cleaners inside tentacles if you want them posable." }
+    ]
+  },
+  {
+    id: 6,
+    name: "Classic Granny Square Blanket",
+    category: "Blankets",
+    difficulty: "Beginner",
+    description: "A timeless granny square blanket in cheerful colors. Learn the fundamental granny square and join-as-you-go technique.",
+    estimatedTime: "12+ hours",
+    hookSize: "5.0mm (H)",
+    yarnWeight: "Worsted",
+    yarnType: "Acrylic (multi-color assortment)",
+    emoji: "🟩",
+    color: "#6C9F50",
+    materials: [
+      { item: "Worsted yarn — color A (cream)", quantity: "200g" },
+      { item: "Worsted yarn — color B (sage)", quantity: "150g" },
+      { item: "Worsted yarn — color C (dusty rose)", quantity: "150g" },
+      { item: "Worsted yarn — color D (mustard)", quantity: "100g" },
+      { item: "5.0mm crochet hook", quantity: "1" },
+      { item: "Yarn needle", quantity: "1" },
+      { item: "Scissors", quantity: "1" }
+    ],
+    abbreviations: [
+      { abbr: "ch", meaning: "Chain" },
+      { abbr: "dc", meaning: "Double crochet" },
+      { abbr: "sl st", meaning: "Slip stitch" },
+      { abbr: "sp", meaning: "Space" },
+      { abbr: "3dc-cl", meaning: "3 double crochet cluster" }
+    ],
+    steps: [
+      { title: "Basic Granny Square", text: "With color A:\nRound 1: MR, ch 3 (counts as dc), 2 dc, ch 2, [3 dc, ch 2] x 3 in ring, sl st to top of ch-3. (4 clusters)\nRound 2: Switch to color B. Sl st to corner ch-2 sp. Ch 3, 2dc, ch 2, 3 dc in same sp (corner). *ch 1, [3 dc, ch 2, 3 dc] in next corner sp.* Repeat. Ch 1, sl st to join.\nRound 3: Switch to color C. Repeat round 2 pattern, adding a 3dc cluster in each ch-1 space along the sides.\nRound 4: Switch to color D. Continue pattern." },
+      { title: "Make 20 Squares", text: "Repeat the basic granny square pattern to make 20 squares total.\nVary your color combinations for visual interest.\nBlock each square to 6 inches before joining.\nTip: Wet block by pinning squares to a foam mat and spraying with water." },
+      { title: "Join Squares", text: "Arrange 4 columns x 5 rows.\nUsing cream yarn and a whip stitch, join squares through back loops.\nAlternatively, use slip stitch join through both loops for a visible ridge.\nJoin all horizontal seams first, then vertical." },
+      { title: "Border", text: "Round 1: With cream, sc evenly around entire blanket, 3 sc in each corner. Sl st to join.\nRound 2: Ch 3, dc around, 3 dc in each corner. Sl st to join.\nRound 3: Repeat round 2 with color B.\nFO, weave in all ends." }
+    ]
+  },
+  {
+    id: 10,
+    name: "Plant Pot Cozy",
+    category: "Home Decor",
+    difficulty: "Beginner",
+    description: "A textured cover for plant pots that adds a handmade touch to your indoor garden. Quick project!",
+    estimatedTime: "1-3 hours",
+    hookSize: "5.0mm (H)",
+    yarnWeight: "Worsted",
+    yarnType: "Cotton (sage green, cream)",
+    emoji: "🪴",
+    color: "#81B29A",
+    materials: [
+      { item: "Worsted cotton — sage green", quantity: "50g" },
+      { item: "Worsted cotton — cream", quantity: "20g" },
+      { item: "5.0mm crochet hook", quantity: "1" },
+      { item: "Yarn needle", quantity: "1" }
+    ],
+    abbreviations: [
+      { abbr: "ch", meaning: "Chain" },
+      { abbr: "sc", meaning: "Single crochet" },
+      { abbr: "dc", meaning: "Double crochet" },
+      { abbr: "fpdc", meaning: "Front post double crochet" },
+      { abbr: "bpdc", meaning: "Back post double crochet" },
+      { abbr: "inc", meaning: "Increase" },
+      { abbr: "MR", meaning: "Magic ring" }
+    ],
+    steps: [
+      { title: "Base (Sage Green)", text: "Adjust base size to your pot diameter.\nFor a 4-inch pot:\nRow 1: MR, 6 sc (6)\nRow 2: inc x 6 (12)\nRow 3: [sc 1, inc] x 6 (18)\nRow 4: [sc 2, inc] x 6 (24)\nRow 5: [sc 3, inc] x 6 (30)\nCheck that base covers pot bottom." },
+      { title: "Sides — Ribbed Texture", text: "Row 6: BLO sc around (30) — creates the edge.\nRow 7: Ch 2, *fpdc, bpdc* around. Sl st to join.\nRows 8-14: Repeat row 7 for ribbed texture.\nThe front/back post stitches create a beautiful stretchy rib pattern." },
+      { title: "Top Edge", text: "Switch to cream:\nRow 15: sc around (30)\nRow 16: *sc, ch 1, sk 1* around for a lacy edge.\nRow 17: sc in each st and ch-1 sp around.\nFO, weave in ends." },
+      { title: "Tips", text: "Use a smaller hook for a tighter, sturdier fabric.\nFor larger pots, add more increase rounds to the base.\nMake a set in matching colors for a coordinated look!" }
+    ]
+  },
+  {
+    id: 11,
+    name: "Simple Dishcloths (Set of 3)",
+    category: "Beginner Projects",
+    difficulty: "Beginner",
+    description: "Perfect first project! Three textured dishcloths teach you basic stitches while making something useful.",
+    estimatedTime: "3-6 hours",
+    hookSize: "5.0mm (H)",
+    yarnWeight: "Worsted",
+    yarnType: "100% Cotton (yellow, mint, peach)",
+    emoji: "🫧",
+    color: "#F4D35E",
+    materials: [
+      { item: "Worsted cotton — yellow", quantity: "50g" },
+      { item: "Worsted cotton — mint", quantity: "50g" },
+      { item: "Worsted cotton — peach", quantity: "50g" },
+      { item: "5.0mm crochet hook", quantity: "1" },
+      { item: "Yarn needle", quantity: "1" },
+      { item: "Scissors", quantity: "1" }
+    ],
+    abbreviations: [
+      { abbr: "ch", meaning: "Chain" },
+      { abbr: "sc", meaning: "Single crochet" },
+      { abbr: "hdc", meaning: "Half double crochet" },
+      { abbr: "dc", meaning: "Double crochet" }
+    ],
+    steps: [
+      { title: "Cloth #1 — Single Crochet (Yellow)", text: "Ch 31.\nRow 1: sc in 2nd ch from hook, sc across (30).\nRows 2-30: Ch 1, turn, sc across (30).\nFO, weave in ends.\nThis creates a simple, tight-textured cloth." },
+      { title: "Cloth #2 — Half Double Crochet (Mint)", text: "Ch 29.\nRow 1: hdc in 3rd ch from hook, hdc across (27).\nRows 2-24: Ch 2, turn, hdc across (27).\nFO, weave in ends.\nHdc creates a slightly softer, thicker texture." },
+      { title: "Cloth #3 — Seed Stitch (Peach)", text: "Ch 30.\nRow 1: sc in 2nd ch from hook, *dc, sc* across (29).\nRow 2: Ch 1, turn, *sc in dc, dc in sc* across.\nRepeat row 2 until cloth is square (about 26 rows).\nFO, weave in ends.\nThe seed stitch creates a beautiful nubby texture!" },
+      { title: "Optional: Border all 3", text: "For a polished look, add a border to each cloth:\nRound 1: sc evenly around entire cloth, 3 sc in each corner.\nSl st to join, FO.\nThis gives them a clean, finished edge.\n\nTip: These make wonderful gifts tied with a ribbon!" }
+    ]
+  },
+  {
+    id: 12,
+    name: "Market Tote Bag",
+    category: "Accessories",
+    difficulty: "Intermediate",
+    description: "A sturdy, stretchy market bag perfect for farmers market trips. Features a mesh body and solid base.",
+    estimatedTime: "6-12 hours",
+    hookSize: "5.0mm (H)",
+    yarnWeight: "Worsted",
+    yarnType: "100% Cotton (natural)",
+    emoji: "👜",
+    color: "#C9B99A",
+    materials: [
+      { item: "Worsted cotton — natural", quantity: "200g" },
+      { item: "5.0mm crochet hook", quantity: "1" },
+      { item: "Stitch markers", quantity: "3" },
+      { item: "Yarn needle", quantity: "1" }
+    ],
+    abbreviations: [
+      { abbr: "ch", meaning: "Chain" },
+      { abbr: "sc", meaning: "Single crochet" },
+      { abbr: "dc", meaning: "Double crochet" },
+      { abbr: "inc", meaning: "Increase" },
+      { abbr: "sl st", meaning: "Slip stitch" }
+    ],
+    steps: [
+      { title: "Bag Base (Oval)", text: "Ch 16.\nRow 1: sc in 2nd ch from hook, sc 13, 3 sc in last ch. Working on other side of chain: sc 13, 2 sc in last st. (32)\nRow 2: inc, sc 13, inc x 3, sc 13, inc x 2 (38)\nRow 3: sc 1, inc, sc 13, [sc 1, inc] x 3, sc 13, [sc 1, inc] x 2 (44)\nRow 4: sc 2, inc, sc 13, [sc 2, inc] x 3, sc 13, [sc 2, inc] x 2 (50)\nRow 5: BLO sc around (50) — creates base edge." },
+      { title: "Solid Lower Section", text: "Rows 6-10: sc around (50)\nThis solid section keeps small items from falling through the mesh." },
+      { title: "Mesh Body", text: "Row 11: *ch 3, sk 2, sc in next st* around.\nRow 12: *ch 3, sc in ch-3 sp* around.\nRepeat row 12 until bag body measures about 14 inches from base.\nThe mesh will stretch significantly when loaded!" },
+      { title: "Handles", text: "Mark two points on opposite sides of the bag opening.\nHandle 1: Ch 40 (or desired handle length), skip ~8 mesh spaces, sl st to attach.\nTurn, sc across the chain. Sl st to reinforce.\nHandle 2: Repeat on opposite side.\nFO, weave in all ends securely.\n\nTip: Reinforce handle attachment points with extra stitches." }
+    ]
+  },
+  {
+    id: 13,
+    name: "Chunky Throw Pillow Cover",
+    category: "Home Decor",
+    difficulty: "Intermediate",
+    description: "A beautifully textured pillow cover featuring bobble stitches that add cozy dimension to any room.",
+    estimatedTime: "6-12 hours",
+    hookSize: "6.5mm (K)",
+    yarnWeight: "Bulky",
+    yarnType: "Acrylic/wool blend (cream)",
+    emoji: "🛋️",
+    color: "#E8DDD5",
+    materials: [
+      { item: "Bulky yarn — cream", quantity: "200g" },
+      { item: "6.5mm crochet hook", quantity: "1" },
+      { item: "18-inch pillow insert", quantity: "1" },
+      { item: "Yarn needle", quantity: "1" },
+      { item: "3 buttons (optional)", quantity: "3" }
+    ],
+    abbreviations: [
+      { abbr: "ch", meaning: "Chain" },
+      { abbr: "sc", meaning: "Single crochet" },
+      { abbr: "dc", meaning: "Double crochet" },
+      { abbr: "bob", meaning: "Bobble (5 dc cluster in one stitch)" },
+      { abbr: "sl st", meaning: "Slip stitch" }
+    ],
+    steps: [
+      { title: "Front Panel", text: "Ch 35.\nRow 1: sc in 2nd ch from hook, sc across (34).\nRow 2: Ch 1, turn, sc across.\nRow 3: Ch 1, turn, sc 4, *bob, sc 3* repeat, end sc 2.\nRow 4: Ch 1, turn, sc across.\nRow 5: Ch 1, turn, sc across.\nRow 6: Ch 1, turn, sc 2, *bob, sc 3* repeat, end sc 4.\nRow 7-8: Ch 1, turn, sc across.\nRepeat rows 3-8 until piece is 18 inches. FO." },
+      { title: "Back Panel (2 pieces for envelope closure)", text: "Piece 1: Ch 35.\nSc across for 12 inches. FO.\n\nPiece 2: Ch 35.\nSc across for 12 inches. FO.\n\nThese two pieces overlap to create an envelope back." },
+      { title: "Assembly", text: "Lay front panel right side down.\nPlace back pieces on top, overlapping in the center by ~4 inches.\nUsing sc or whip stitch, join all layers around all 4 edges.\nTurn right side out through envelope opening.\nInsert pillow form." },
+      { title: "Optional: Button Closure", text: "Sew 3 buttons evenly spaced on the bottom back panel overlap.\nCrochet 3 small button loops on the top back panel edge:\nCh 6, sl st to same st for each loop.\nThis keeps the pillow insert secure." }
+    ]
+  },
+  {
+    id: 16,
+    name: "Turtle Plush",
+    category: "Amigurumi",
+    difficulty: "Beginner",
+    description: "An adorable no-sew turtle made with chenille yarn. Fins, head, and shell are all attached as you go — no assembly needed!",
+    estimatedTime: "1-3 hours",
+    hookSize: "4.5mm (7)",
+    yarnWeight: "Bulky",
+    yarnType: "Chenille yarn (2 colors: body + shell)",
+    emoji: "🐢",
+    color: "#6B8E6B",
+    credit: "The Friendly Red Fox",
+    creditUrl: "https://www.thefriendlyredfox.com/no-sew-crochet-turtle-amigurumi-plush/",
+    images: [
+      "Amigurumi Designs/Turtle Plush/IMG_5286-1536x1536.jpg",
+      "Amigurumi Designs/Turtle Plush/Photo-Jul-01-2024-8-38-15-AM-768x768.jpg",
+      "Amigurumi Designs/Turtle Plush/Crochet-Turtle-in-one-hour-1152x1536.jpg"
+    ],
+    materials: [
+      { item: "Chenille yarn — body color", quantity: "~40g" },
+      { item: "Chenille yarn — shell color", quantity: "~35g" },
+      { item: "4.5mm crochet hook", quantity: "1" },
+      { item: "Safety eyes 12mm", quantity: "2" },
+      { item: "Polyester stuffing", quantity: "small bag" },
+      { item: "Tapestry needle", quantity: "1" },
+      { item: "Stitch marker", quantity: "1" }
+    ],
+    abbreviations: [
+      { abbr: "sc", meaning: "Single crochet" },
+      { abbr: "sc inc", meaning: "Single crochet increase" },
+      { abbr: "hdc", meaning: "Half double crochet" },
+      { abbr: "dc", meaning: "Double crochet" },
+      { abbr: "inv dec", meaning: "Invisible decrease" },
+      { abbr: "MR", meaning: "Magic ring (magic circle)" },
+      { abbr: "BLO", meaning: "Back loop only" },
+      { abbr: "FLO", meaning: "Front loop only" }
+    ],
+    steps: [
+      { title: "Fins (make 4)", text: "Using body color:\nRound 1: In a magic circle, HDC 8. Slip stitch to the first stitch and chain one.\nRound 2: HDC INC in each around (16). Slip stitch to the first stitch and chain one.\nFold the circle in half and HDC twice through both halves in the first touching stitches. HDC together the next 6 stitches. HDC twice in the last one (10)." },
+      { title: "Turtle Head", text: "Using body color:\nRound 1: In a magic circle, SC 8.\nRound 2: SC INC in each around (16).\nRound 3: SC in the first, SC INC in the next. Repeat around (24).\nRounds 4-5: SC in each around (24).\nRound 6: SC in first, INV DEC in the next. Repeat around (16).\nAttach safety eyes between rows 4 and 5, 7 stitches apart.\nRound 7: INV DEC in each around (8).\nRound 8: SC in each around (8).\nFasten off and weave the end in." },
+      { title: "Turtle Body — Shell", text: "Start with shell color:\nRound 1: In a magic circle, SC 8.\nRound 2: SC INC in each around (16).\nRound 3: SC 1, SC INC. Repeat around (24).\nRound 4: SC 2, SC INC. Repeat around (32).\nRounds 5-7: SC in each around (32).\nRound 8: In the front loop only, SC in each around (32). Change to body color here.", images: ["Amigurumi Designs/Turtle Plush/Stitches-on-Turtle-1-500x500.png"] },
+      { title: "Attach Fins (Round 9)", text: "In the back loop only (of round 7!), SC in the next 2. Attach first fin through next 2 stitches. SC 7. Attach second fin in next 2 stitches. SC 1. Attach head going through next 4 stitches using slip stitches. SC 1. Attach third fin in next 2 stitches. SC 7. Attach fourth fin in next 2 stitches. Finish round with last 2 SC.\n\nThe rounded part of each fin should face the tail. The line from the HDCs faces towards the back of the turtle.\nFlip the fin up so the top touches the shell. You will attach through the two circled stitches.\nOn the right side, attach the second to last stitch first. On the left, attach the stitch at the very end of the fin, then the second.\nGo through the fin and then through the shell. SC as you normally would. The SC should be under the fin.", images: ["Amigurumi Designs/Turtle Plush/This-side-will-face-the-back-500x500.png", "Amigurumi Designs/Turtle Plush/Crochet-Turtle-Fin-1-500x500.png", "Amigurumi Designs/Turtle Plush/Crochet-Turtle-Fin-2-500x500.png", "Amigurumi Designs/Turtle Plush/Crochet-Turtle-Fin-3-500x500.png", "Amigurumi Designs/Turtle Plush/Crochet-Turtle-Fin-4-500x500.png", "Amigurumi Designs/Turtle Plush/Crochet-Turtle-Fin-5-500x500.png", "Amigurumi Designs/Turtle Plush/Crochet-Turtle-Fin-6-500x500.png"] },
+      { title: "Attach Head (Round 9-10)", text: "When attaching the head on round 9, you only go through 4 of the 8 stitches of the turtle's neck. Flatten the opening so it is level with the eyes. The top 4 stitches, when attached, should have the eyes level and on top.\n\nFor the top stitches, use slip stitches to attach to the body. Put your hook through the first stitch on the turtle head and then through the corresponding stitch on the body. Pull up and through. Repeat for a total of 4 slip stitches.\n\nRound 10: SC 14. Attach the bottom half of the head with SC in the remaining 4 stitches. SC in the remaining 14 stitches.\nThis leaves a small opening — stuff the neck and head well before closing.", images: ["Amigurumi Designs/Turtle Plush/SC-the-bottom-of-the-head-500x500.png", "Amigurumi Designs/Turtle Plush/Head-Details-1-500x500.png"] },
+      { title: "Close the Body (Rounds 11-13)", text: "Round 11: SC 2, INV DEC. Repeat around (24).\nBegin stuffing here. Before you stuff the body, make sure the head and neck have enough stuffing. Continue to stuff as you close.\nRound 12: SC 1, INV DEC. Repeat around (16).\nRound 13: INV DEC in each around (8).\nSew the remaining hole closed. Fasten off and weave in ends." }
+    ]
+  },
+  {
+    id: 17,
+    name: "Cute'osaurus Rex",
+    category: "Amigurumi",
+    difficulty: "Advanced",
+    description: "A newly hatched baby dinosaur sitting in a cracked egg shell! Features detailed shaping, spikes, belly patch, and a two-piece egg.",
+    estimatedTime: "12+ hours",
+    hookSize: "3.5mm (E)",
+    yarnWeight: "DK",
+    yarnType: "Cotton (green or pink + accent color + yellow/violet for egg)",
+    emoji: "🦕",
+    color: "#7CB97C",
+    credit: "CottonNutty",
+    creditUrl: "https://web.archive.org/web/20230607130004/https://cottonnutty.com/crochet-dinosaur-free-pattern/",
+    images: [
+      "Cutosaurus-Rex-Dino.jpeg"
+    ],
+    materials: [
+      { item: "DK cotton yarn — body color (green or pink)", quantity: "1 skein (~50g)" },
+      { item: "DK cotton yarn — accent color (blue or green)", quantity: "few meters" },
+      { item: "DK cotton yarn — egg color (yellow or violet)", quantity: "1.5 skeins" },
+      { item: "3.5mm crochet hook", quantity: "1" },
+      { item: "Safety eyes", quantity: "2" },
+      { item: "Polyester stuffing", quantity: "medium bag" },
+      { item: "Stitch markers", quantity: "3" },
+      { item: "Tapestry needle", quantity: "1" },
+      { item: "Row counter", quantity: "1" }
+    ],
+    abbreviations: [
+      { abbr: "MR", meaning: "Magic ring" },
+      { abbr: "sc", meaning: "Single crochet" },
+      { abbr: "inc", meaning: "2 in one stitch (increase)" },
+      { abbr: "decr", meaning: "2 together (decrease)" },
+      { abbr: "ch", meaning: "Chain" },
+      { abbr: "slpst", meaning: "Slip stitch" },
+      { abbr: "BLO", meaning: "Back loop only" },
+      { abbr: "dc", meaning: "Double crochet" },
+      { abbr: "hdc", meaning: "Half double crochet" },
+      { abbr: "trbl", meaning: "Treble crochet" }
+    ],
+    steps: [
+      { title: "Head & Body (Rows 1-16)", text: "Use body color yarn.\n6 sc in MR\nRow 1: *inc* x6 (12)\nRow 2: *1 sc, inc* x6 (18)\nRow 3: *2 sc, inc* x6 (24)\nRow 4: 3 sc, 4 inc, 4 sc, inc, *3 sc, inc* x3 (32)\nRow 5: 5 sc, 2 inc, 1 sc, 2 inc, 11 sc, inc, 3 sc, inc, 6 sc (38)\nRow 6: 8 sc, 3 inc, 27 sc (41)\nRow 7: 8 sc, inc, 4 sc, inc, 27 sc (43)\nRow 8: 11 sc, 2 inc, 30 sc (45)\nRows 9-16: 45 sc (45)" },
+      { title: "Head & Body Decrease (Rows 17-22)", text: "Row 17: 10 sc, *decr, 1 sc* x4, 10 sc, *decr, 2 sc* x3, 1 sc (38)\nRow 18: 8 sc, *decr, 1 sc* x4, 9 sc, *decr, 1 sc* x3 (31)\nRow 19: 6 sc, *decr, 1* x4, 8 sc, decr, 3 sc (26)\nRow 20: 3 sc, *decr, 1 sc* x4, 6 sc, decr, 3 sc (21)\nAttach eyes at row 10-11 level. Stuff head.\nRow 21: 4 sc, 4 decr, 6 sc, decr, 1 sc (16)\nRow 22: 2 sc, 4 decr, 6 sc (12)" },
+      { title: "Body Increase (Rows 23-39)", text: "Row 23: *1 sc, inc* x6 (18)\nRow 24: 4 sc, *inc, 1 sc* x3, 6 sc, inc, 1 sc (22)\nRow 25: 4 sc, *inc, 1 sc* x5, 5 sc, inc, 2 sc (28)\nRow 26: 11 sc, inc, 13 sc, inc, 2 sc (30)\nRow 27: 12 sc, inc, 17 sc (31)\nRow 28: 12 sc, inc, 18 sc (32)\nRow 29: 13 sc, inc, 18 sc (33)\nRow 30: 14 sc, inc, 18 sc (34)\nRow 31: 15 sc, inc, 18 sc (35)\nRow 32: 15 sc, inc, 19 sc (36)\nRow 33: *5 sc, inc* x6 (42)\nRow 34: *6 sc, inc* x6 (48)\nRow 35: 22 sc, inc, 22 sc, inc, 2 sc (50)\nRow 36-39: Continue increasing to (54)" },
+      { title: "Body Decrease & Finish (Rows 40-44)", text: "Row 40: 9 sc, *3 sc, decr* x3, *decr, 3 sc* x3, 10 sc, 2 inc, 3 sc (50)\nRow 41: 9 sc, *2 sc, decr* x3, *decr, 2 sc* x3, 11 sc, 2 inc, 4 sc (46)\nRow 42: 9 sc, *1 sc, decr* x3, *decr, 1 sc* x3, 12 sc, 2 inc, 5 sc (42)\nRow 43: 9 sc, 6 decr, 14 sc, 2 inc, 5 sc (38)\nRow 44: 6 sc, 6 decr, 13 sc, inc, 6 sc (33)\nFinish off, leave long tail. Stuff body and sew bottom closed." },
+      { title: "Feet (make 2)", text: "Same color as body. Both feet are the same until row 6.\n6 sc in MR\nRow 1: *inc* x6 (12)\nRow 2: 2 sc, 4 inc, 4 sc, inc, 1 sc (17)\nRow 3: 4 sc, 2 inc, 1 sc, 2 inc, 6 sc, inc, 1 sc (22)\nRow 4: 22 sc BLO (22)\nRow 5: 22 sc (22)\nRow 6: 5 sc, 5 decr, 5 sc, decr (16)\n\nRight foot row 7: 4 sc, 4 dec, 4 sc (12), ch 1, turn\nRight foot row 8: 7 sc (7)\n\nLeft foot row 7: 4 sc, 4 decr (8), ch 1, turn\nLeft foot row 8: decr, 5 sc (6)" },
+      { title: "Arms (make 2) & Belly Patch", text: "Arms (same color as body, do NOT stuff):\n6 sc in MR\nRow 1: 3 inc, 3 sc (9)\nRow 2: 2 sc, 3 inc, 4 sc (12)\nRow 3: 5 sc, 2 inc, 5 sc (14)\nRow 4: 5 sc, 3 decr, 3 sc (11)\nRow 5: 2 sc, 3 decr, 3 sc (8)\nRows 6-7: 8 sc (8)\nRow 8: 4 decr (4). FO. Fold arm into scoop shape, sew edge.\n\nBelly Patch (accent color):\nCh 11, then sc rows with inc/dec shaping over 14 rows to create an oval patch. Sew to belly." },
+      { title: "Spikes", text: "Use accent color. Make 4 sizes:\nXS (make 7): Ch 2, sc 1, turn, inc (2). FO.\nS (make 6): Ch 2, sc 1, turn, inc (2), turn, inc, 1 sc (3). FO.\nM (make 2): 4 rows, ending with inc, 2 sc (4). FO.\nL (make 2): 5 rows, ending with inc, 3 sc (5). FO.\n\nAttach from head down in order: S, M, 2xL, M, S, 3xXS, 4xS, 4xXS." },
+      { title: "Egg Bottom", text: "Use egg color (yellow or violet).\n6 sc in MR\nRows 1-10: Standard amigurumi sphere increases to (60)\nRows 11-15: 60 sc (60)\nRow 16: *13 sc, decr* x4 (56)\nRows 17-18: 56 sc\nRow 19: *12 sc, decr* x4 (52)\nRows 20-21: 52 sc\nRow 22: *11 sc, decr* x4 (48)\nRows 23-24: 48 sc\nRow 25: *2 slpst, hdc, dc, 2 trbl, dc, hdc* x6 (scallop edge)\nFO, weave in." },
+      { title: "Egg Top & Assembly", text: "Egg Top (egg color):\n6 sc in MR, increase to (48) over 11 rows.\nRows 12-20: 48 sc (48). FO.\n\nAssembly:\n1. Attach feet to body (pin first to find balance).\n2. Sew belly patch to front.\n3. Sew arms to sides.\n4. Optionally create nasal wrinkle with a pinch and stitch.\n5. Place dino in egg bottom, cover with egg top.\n6. Join egg edges loosely and tie a bow." }
+    ]
+  },
+  {
+    id: 18,
+    name: "Dumpling Kitty",
+    category: "Amigurumi",
+    difficulty: "Beginner",
+    description: "An irresistibly round little cat with tiny ears, feet, and a striped tail. One-piece body construction with no sewing for the main shape!",
+    estimatedTime: "3-6 hours",
+    hookSize: "3.25mm (D)",
+    yarnWeight: "Worsted",
+    yarnType: "Acrylic — Color A (body) + Color B (stripes)",
+    emoji: "🐱",
+    color: "#B8A090",
+    credit: "Sarah Sloyer (Critterbeans)",
+    creditUrl: "https://www.amigurumi.com/Cats/Dumpling-Kitty/",
+    images: [
+      "Amigurumi Designs/Dumpling Kitty/360-amigurumi-159Dumpling-Kitty.jpeg",
+      "Amigurumi Designs/Dumpling Kitty/amigurumi-159Dumpling-Kitty2.jpeg",
+      "Amigurumi Designs/Dumpling Kitty/amigurumi-159Dumpling-Kitty3.jpeg",
+      "Amigurumi Designs/Dumpling Kitty/amigurumi-159Dumpling-Kitty4.jpeg"
+    ],
+    materials: [
+      { item: "Worsted weight yarn — Color A (body)", quantity: "42 yd (~38m)" },
+      { item: "Worsted weight yarn — Color B (stripes)", quantity: "4 yd (~3.5m)" },
+      { item: "Pink embroidery floss", quantity: "small amount" },
+      { item: "Safety eyes 9mm", quantity: "2" },
+      { item: "Polyester filling", quantity: "generous amount" },
+      { item: "3.25mm (D) crochet hook", quantity: "1" },
+      { item: "Embroidery needle", quantity: "1" },
+      { item: "Yarn needle", quantity: "1" },
+      { item: "Stitch markers", quantity: "2" },
+      { item: "Scissors", quantity: "1" }
+    ],
+    abbreviations: [
+      { abbr: "sc", meaning: "Single crochet" },
+      { abbr: "inc", meaning: "Increase (2 sc in same stitch)" },
+      { abbr: "MR", meaning: "Magic ring" },
+      { abbr: "FO", meaning: "Fasten off" },
+      { abbr: "Color A", meaning: "Main body color" },
+      { abbr: "Color B", meaning: "Stripe color" }
+    ],
+    steps: [
+      { title: "Ears (make 2)", text: "Rnd 1: Start 6 sc in magic ring (6)\nRnd 2: Sc 6 (6)\nRnd 3: Sc 1, inc, sc 2, inc, sc 1 (8)\nWhen you finish the first ear, fasten off. When you finish the second, do NOT cut yarn.\nChain 4 and join ears: insert hook into first st of first ear, slip stitch to join.\nSc into next st and place marker — this placement is crucial for stripe alignment.\nContinue around first ear, work into the back of the ch (4 st), then continue around second ear.\nYou should now have 24 sts. Do NOT fasten off — continue to body." },
+      { title: "Body — Increases (Rnds 5-14)", text: "Rnd 5 (joining counts as rnd 4): Sc 3, inc, sc 11, inc, sc 8 (26)\nRnd 6: Sc 4, inc, sc 12, inc, sc 8 (28)\nRnd 7: Sc 5, inc, sc 13, inc, sc 8 (30)\nRnd 8: Sc 6, inc, sc 14, inc, sc 2, change to Color B, sc 5 (32)\nRnd 9: Sc 2, change to Color A, sc 4, inc, (sc 7, inc) x2, sc 2, change to Color B, sc 3, inc, sc 1 (36)\nRnd 10: Sc 2, change to Color A, sc 33 (36)\nRnd 11: Sc 7, inc, sc 18, inc, sc 9 (38)\nRnd 12: (Sc 8, inc) x3, sc 4, change to Color B, sc 3, inc, sc 2 (42)\nRnd 13: Sc 4, change to Color A, sc 29, change to Color B, sc 7 (42)\nRnd 14: Sc 4, change to Color A, sc 4, inc, sc 20, inc, sc 11 (44)" },
+      { title: "Body — Widest + Eyes (Rnds 15-19)", text: "Rnd 15: Sc in all 44 st (44)\nRnd 16: Sc 36, change to Color B, sc 7 (44) [Note: there is a typo fix here]\nRnd 17: Sc 6, change to Color A, sc 3, inc, (sc 10, inc) x2, sc 3, change to Color B, sc 6, inc in last st (48)\nRnd 18: Sc 6, change to Color A, sc 41 (48) [Note: there is a correction here]\nRnd 19: Sc in all 48 st (48)\n\nPause here to place eyes between rounds 11-12 (count down from tip of ear), 6 stitches apart.\nEmbroider nose and mouth with pink embroidery floss." },
+      { title: "Body — Top Shaping (Rnds 20-23)", text: "Continue head:\nRnd 20: Sc 11, inc, sc 24, inc, sc 11 (50)\nRnd 21: Sc 50 (50)\nRnd 22: (Sc 11, inc) x4, sc 2 (54)\nRnd 23: Sc 54 (54)\nFasten off and weave the tail into the inside of the body." },
+      { title: "Base of Body", text: "Rnd 1: Start 6 sc in magic ring (6)\nRnd 2: Inc in all st (12)\nRnd 3: (Sc 1, inc) x6 (18)\nRnd 4: Sc 1, inc, (sc 2, inc) x5, sc 1 (24)\nRnd 5: (Sc 3, inc) x6 (30)\nRnd 6: Sc 2, inc, (sc 4, inc) x5, sc 2 (36)\nRnd 7: (Sc 5, inc) x6 (42)\nRnd 8: Sc 3, inc, (sc 6, inc) x5, sc 3 (48)\nRnd 9: (Sc 7, inc) x6 (54)\nDo NOT fasten off. Join to body with 54 st.\nSC around through both pieces. Stuff body LOTS — pack tightly for a round, chubby shape.\nFasten off and weave in tail." },
+      { title: "Feet (make 2)", text: "Rnd 1: Start 6 sc in magic ring (6)\nRnd 2: Sc 6 (6)\nRnd 3: Sc 1, inc, sc 2, inc, sc 1 (8)\nPress flat and sc 3 st across the top.\nYarn over and pull through to fasten off, leaving a tail for sewing.\nSew feet to bottom of body, 3-4 rounds up from base, 1 stitch apart." },
+      { title: "Tail", text: "Color changes happen at beginning of round — no need to cut and retie each time.\nIn Color B:\nRnd 1: Start 7 sc in magic ring (7)\nRnds 2-3: Sc 7 (7)\nChange to Color A:\nRnds 4-6: Sc 7 (7)\nChange to Color B:\nRnds 7-9: Sc 7 (7)\nChange to Color A:\nRnds 10-12: Sc 7 (7)\nFasten off, leave tail for sewing.\n\nTip: Start with looser tension for the first couple of rounds and tighten back to normal — this gives the tail a nice tapered look!" },
+      { title: "Assembly", text: "1. Sew feet to bottom of body, 3-4 rounds up, 1 stitch apart.\n2. Pin tail to back of body and stitch on securely.\n3. Weave in all remaining ends.\n\nDesign by Sarah Sloyer (Critterbeans). Finished size: ~4 inches tall." }
+    ]
+  },
+  {
+    id: 19,
+    name: "Molly the Cat",
+    category: "Amigurumi",
+    difficulty: "Intermediate",
+    description: "A cuddly round cat with a colorful striped hat and pom-pom. Available in cotton sport weight (4\") or chenille bulky (6\"). Pattern by Mariska Vos.",
+    estimatedTime: "6-12 hours",
+    hookSize: "2.5mm (B) or 4.0mm (G)",
+    yarnWeight: "DK",
+    yarnType: "Cotton sport weight or chenille bulky (white + colors for hat)",
+    emoji: "😺",
+    color: "#D4A373",
+    credit: "Mariska Vos (DIY Fluffies)",
+    creditUrl: "https://www.mariskavos.nl/free-molly-the-cat-crochet-pattern/",
+    images: [
+      "Amigurumi Designs/Molly the Cat/free-molly-the-cat-crochet-pattern.webp",
+      "Amigurumi Designs/Molly the Cat/crochet-plush-yarn-chenille-cat-1-1250x1250.webp",
+      "Amigurumi Designs/Molly the Cat/crochet-cat-1250x1250.webp"
+    ],
+    materials: [
+      { item: "White yarn (body) — sport or chenille", quantity: "main skein" },
+      { item: "Lilac yarn (hat stripes)", quantity: "small amount" },
+      { item: "Blue yarn (hat stripes)", quantity: "small amount" },
+      { item: "Green yarn (hat stripes)", quantity: "small amount" },
+      { item: "Yellow yarn (hat stripes)", quantity: "small amount" },
+      { item: "Orange yarn (hat stripes)", quantity: "small amount" },
+      { item: "Pink yarn (hat stripes + nose)", quantity: "small amount" },
+      { item: "Safety eyes 10mm (sport) or 15mm (chenille)", quantity: "2" },
+      { item: "Polyester filling", quantity: "generous amount" },
+      { item: "Crochet hook 2.5mm or 4.0mm", quantity: "1" },
+      { item: "Tapestry needle", quantity: "1" },
+      { item: "Pins", quantity: "several" }
+    ],
+    abbreviations: [
+      { abbr: "sc", meaning: "Single crochet" },
+      { abbr: "inc", meaning: "Increase (2 sc in one stitch)" },
+      { abbr: "dec", meaning: "Invisible decrease" },
+      { abbr: "sl st", meaning: "Slip stitch" },
+      { abbr: "dc", meaning: "Double crochet" },
+      { abbr: "hdc", meaning: "Half double crochet" },
+      { abbr: "BLO", meaning: "Back loops only" },
+      { abbr: "MR", meaning: "Magic ring" },
+      { abbr: "ch", meaning: "Chain" }
+    ],
+    steps: [
+      { title: "Body (White)", text: "Rnd 1: start 6 sc in a magic ring (6)\nRnd 2: inc in all 6 st (12)\nRnd 3: (sc, inc) x6 (18)\nRnd 4: (sc 2, inc) x6 (24)\nRnd 5: (sc 3, inc) x6 (30)\nRnd 6: (sc 4, inc) x6 (36)\nRnd 7: (sc 5, inc) x6 (42)\nRnd 8: sc 42 (42)\nRnd 9: (sc 6, inc) x6 (48)\nRnds 10-11: sc 48 (48)\nRnd 12: (sc 7, inc) x6 (54)\nRnds 13-22: sc 54 (54)\n\nInsert safety eyes between rnds 14-15, 8 stitches apart.\nEmbroider nose with pink yarn over rnd 15 (two stitches wide on top)." },
+      { title: "Body Decrease & Close", text: "Stuff body with fiberfill and continue stuffing as you go.\nRnd 23: (sc 7, dec) x6 (48)\nRnd 24: (sc 4, dec) x8 (40)\nRnd 25: (sc 3, dec) x8 (32)\nRnd 26: (sc 2, dec) x8 (24)\nRnd 27: (sc 1, dec) x8 (16)\nRnd 28: dec x8 (8)\nFasten off, leave long tail. Weave through front loops, pull tight to close. Weave in end." },
+      { title: "Ears (make 2, White)", text: "Rnd 1: start 6 sc in a magic ring (6)\nRnd 2: sc 6 (6)\nRnd 3: inc in all 6 st (12)\nRnd 4: (sc 3, inc) x3 (15)\nRnd 5: sc 15 (15)\nRnd 6: (sc 4, inc) x3 (18)\nRnd 7: sc 18 (18)\nFasten off with sl st, leave yarn tail.\nSew ears between rounds 5 and 12 of the body." },
+      { title: "Paws (make 2, White)", text: "Rnd 1: start 6 sc in a magic ring (6)\nRnd 2: inc in all 6 st (12)\nRnds 3-4: sc 12 (12)\nStuff paw lightly.\nRnd 5: dec x6 (6)\nFasten off, leave long tail. Weave through front loops, pull tight.\nEmbroider two stripes between rnds 1-2 with black yarn.\nSew paws on rnds 23-24 of body, 6 stitches between both paws." },
+      { title: "Tail (White)", text: "Rnd 1: start 6 sc in a magic ring (6)\nRnd 2: inc in all 6 st (12)\nRnd 3: (sc, inc) x6 (18)\nRnds 4-8: sc 18 (18)\nRnd 9: (sc 4, dec) x3 (15)\nRnds 10-11: sc 15 (15)\nRnd 12: (sc 3, dec) x3 (12)\nRnds 13-16: sc 12 (12)\nRnd 17: (sc 2, dec) x3 (9)\nStuff tail.\nRnds 18-22: sc 9 (9)\nRnd 23: (sc 1, dec) x3 (6)\nFasten off, close, leave tail.\nSew tail on rnds 20-21 of body." },
+      { title: "Striped Hat", text: "Start with green yarn, ch 20.\nRow 1: Start in 4th ch from hook, dc in next 17 st, turn (17)\nChange to blue:\nRows 2-3: ch 3, BLO dc 17, turn (17)\nChange to lilac:\nRows 4-5: ch 3, BLO dc 17, turn (17)\nChange to pink:\nRow 6: ch 3, BLO dc 2, ch 9, skip 9 st, BLO dc 6, turn (ear hole)\nRow 7: ch 3, BLO dc 17, turn (17)\nContinue pattern: orange (rows 8-9), yellow (10-11), green (12-13), blue (14-15), lilac (16-17), pink with ear hole (18-19), orange (20-21), yellow (22-23), green (24).\nJoin edges: 17 sl st through BLO of last row and starting chain.\nClose top: sew through top stitches of each row, pull to close." },
+      { title: "Pom-Pom & Assembly", text: "Make a pom-pom using all 6 hat colors (1.5 inch / 3.8 cm template).\nFor chenille version: crochet a ball instead (6 sc in MR, inc to 18, sc rnds 4-8, dec back to 6).\nSew pom-pom to top of hat.\n\nAssembly:\n1. Sew ears between rnds 5-12 of body.\n2. Sew paws on rnds 23-24, 6 sts apart.\n3. Sew tail on rnds 20-21.\n4. Place hat on head between ears.\n\nDesigner: Mariska Vos (DIY Fluffies / mariskavos.nl)" }
+    ]
+  },
+  {
+    id: 20,
+    name: "Ginnie the Giraffe",
+    category: "Amigurumi",
+    difficulty: "Intermediate",
+    description: "A 16-inch tall amigurumi giraffe with spots, ossicones, and a tufted tail. Features a unique dowel neck for stability. Designed by Jess Huff.",
+    estimatedTime: "12+ hours",
+    hookSize: "3.5mm (E)",
+    yarnWeight: "Worsted",
+    yarnType: "Acrylic weight 4 (medium orange, dark orange, light orange)",
+    emoji: "🦒",
+    color: "#E8C55A",
+    credit: "Jess Huff",
+    creditUrl: "https://jesshuff.com/ginnie-giraffe-free-amigurumi-pattern/",
+    images: [
+      "Amigurumi Designs/Ginnie the Giraffe/w=1200,h=675.avif",
+      "Amigurumi Designs/Ginnie the Giraffe/w=1200.avif",
+      "Amigurumi Designs/Ginnie the Giraffe/w=1200 (1).avif",
+      "Amigurumi Designs/Ginnie the Giraffe/w=1200 (2).avif"
+    ],
+    materials: [
+      { item: "Worsted acrylic — medium orange", quantity: "252 yds (230m / 137g)" },
+      { item: "Worsted acrylic — dark orange", quantity: "45 yds (41m / 24g)" },
+      { item: "Worsted acrylic — light orange", quantity: "14 yds (13m / 8g)" },
+      { item: "3.5mm (E-4) crochet hook", quantity: "1" },
+      { item: "Safety eyes 15mm", quantity: "2" },
+      { item: "Fiber fill / stuffing", quantity: "generous amount" },
+      { item: "Yarn needle", quantity: "1" },
+      { item: "Stitch markers", quantity: "several" },
+      { item: "Straight pins", quantity: "several" },
+      { item: "Scissors", quantity: "1" }
+    ],
+    abbreviations: [
+      { abbr: "sc", meaning: "Single crochet" },
+      { abbr: "inc", meaning: "2 single crochets in same stitch" },
+      { abbr: "dec", meaning: "Invisible decrease" },
+      { abbr: "MR", meaning: "Magic ring" },
+      { abbr: "ch", meaning: "Chain" },
+      { abbr: "sl st", meaning: "Slip stitch" },
+      { abbr: "BLO", meaning: "Back loop only" },
+      { abbr: "st(s)", meaning: "Stitch(es)" }
+    ],
+    steps: [
+      { title: "Ears (make 2) — Medium Orange", text: "01. 6 sc in MR [6]\n02. *sc, inc* x3 [9]\n03. sc, inc, *sc 2, inc* x2, sc [12]\n04. *sc 3, inc* x3 [15]\n05. sc 2, inc, *sc 4, inc* x2, sc 2 [18]\n06. *sc 5, inc* x3 [21]\n07. sc around [21]\n08. *sc 5, dec* x3 [18]\n09. sc 2, dec, *sc 4, dec* x2, sc 2 [15]\n10. *sc 3, dec* x3 [12]\n11-12. sc around [12]\nFO, leave 18\" tail. Don't stuff. Press flat, slip stitch closed, fold edge in half and sew with running stitch for round base." },
+      { title: "Ossicones (make 2) — Dark + Medium Orange", text: "With dark orange:\n01. 6 sc in MR [6]\n02. inc in each st [12]\n03. *sc, inc* x6 [18]\n04. sc around [18]\n05. Switch to medium orange: sc around [18]\n06. *sc, dec* x6 [12]\n07. *sc, dec* x4 [8]\nBegin stuffing.\n08-09. sc around [8]\n10. sc 3, dec, sc 3 [7]\n11. sc 5, dec [6]\n12. sc around [6]\nFO, leave 18\" tail. Stuff firmly." },
+      { title: "Head — Muzzle & Shape", text: "With light orange:\n01. Chain 5 start: inc in 2nd ch from hook, sc 2, sc 5 in last ch. Other side: sc 2, sc 3 in last ch [14]\n02. inc, sc 4, *inc* x3, sc 4, *inc* x2 [20]\n03-06. Continue increases [26, 32, 38, 44]\n07. *sc 10, inc* x4 [48]\n08. sc 3, dec, *sc 6, dec* x5, sc 3 [42]\n09. *sc 5, dec* x6 [36]\n10. sc 2, dec, sc 4, switch to medium orange: dec, *sc 4, dec* x4, sc 2 [30]\n11-12. sc around [30]\n13. sc 2, inc, *sc 4, inc* x5, sc 2 [36]\n14-16. Continue increases [42, 48, 54]\nMark eye positions: 16 sts apart between rnds 15-16." },
+      { title: "Head — Dowel Hole & Decrease", text: "17. sc 4, inc, *sc 8, inc* x5, sc 4 [60]\n18-21. sc around [60]\n22. sc 10, ch 12, skip 12 sts, sc 38 [60] (creates dowel hole centered on bottom)\n23-27. sc around [60]\nMark ear positions: 18 sts apart between rnds 23-24.\nMark ossicone positions: 10 sts apart, centered between ear markers.\n28. sc 4, dec, *sc 8, dec* x5, sc 4 [54]\n29-32. Continue decreases [48, 42, 36, 30]\nStuff head 3/4 full. Create eye indents. Insert safety eyes.\n33-35. Continue decreases [24, 18, 12]\nFinish stuffing.\n36. dec x6 [6]. Close.\nSew ears and ossicones at marked positions." },
+      { title: "Dowel (Neck Support) — Medium Orange", text: "01. 6 sc in MR [6]\n02. inc in each st [12]\n03. *sc, inc* x6 [18]\n04-10. sc around [18]\nBegin stuffing. Add more stuffing every 10 rounds.\n11-38. sc around [18]\n39. *sc, dec* x6 [12]\nFinish stuffing.\n40. dec x6 [6]. Close.\nThis piece inserts into both the head and body to support the long neck." },
+      { title: "Legs (make 2) — Dark + Medium Orange", text: "With dark orange:\n01. 6 sc in MR [6]\n02. inc in each st [12]\n03-05. Increases to [18, 24, 30]\n06. BLO: sc around [30]\n07-08. sc around [30]\n09. Switch to medium orange: sc around [30]\n10-22. Gradual decreases (dec every other rnd) [29, 28, 27...16]\n23. *sc 2, dec* x4 [12]\nFO, leave 12\" tail. Stuff. Press flat, slip stitch closed." },
+      { title: "Arms (make 2) — Dark + Medium Orange", text: "With dark orange:\n01. 6 sc in MR [6]\n02-04. Increases to [12, 18, 24]\n05. BLO: sc around [24]\n06-07. sc around [24]\n08. Switch to medium orange: sc around [24]\n09-30. Gradual decreases (dec every other rnd) [23, 22, 21...12]\nFO, leave 12\" tail. Stuff. Press flat, slip stitch closed." },
+      { title: "Body — Medium Orange", text: "01. 6 sc in MR [6]\n02-06. Standard increases to [12, 18, 24, 30, 36]\n07. Attach both legs as you go: (sc 5, inc) attach leg, sc 5, inc, attach leg (sc 5, inc), *sc 5, inc* x3 [42]\n08-10. Continue increases [48, 54, 60]\n11-17. sc around [60]\n18-29. Gradual decreases back to [30]\n30. Attach both arms: sc, attach arm (sc 6), sc 8, attach arm (sc 6), sc 9 [30]\nStuff body firmly up to arm height. Don't stuff neck.\n31. *sc 3, dec* x6 [24]\n32-38. sc around [24]\nFO, leave very long tail (~65\")." },
+      { title: "Spots & Tail + Assembly", text: "Large Spots (make 2, dark orange): MR, increase to 24 sts (4 rnds).\nSmall Spots (make 4, dark orange): MR, increase to 18 sts (3 rnds).\nPin 2 small + 1 large spot to front of body, repeat for back. Sew in place.\n\nTail (medium orange):\n01. 6 sc in MR [6]\n02-08. sc around [6]\nFO, slip stitch closed. Add tuft: with dark orange, *sl st, ch 6, sl st in same st* across end.\nSew tail to rnd 11 on back of body.\n\nFinal Assembly:\n1. Insert half of dowel into head, half into body neck.\n2. Sew body to head stitch-for-stitch (24 sts each).\n\nDesigner: Jess Huff (jesshuff.com). Height: 16\" (41cm)." }
+    ]
+  },
+  {
+    id: 21,
+    name: "Snuggle Bunny Blanket",
+    category: "Blankets",
+    difficulty: "Intermediate",
+    description: "A sweet baby blanket featuring a bunny motif, made with Paintbox Yarns Baby DK. Soft, cuddly, and perfect as a baby gift.",
+    estimatedTime: "12+ hours",
+    hookSize: "4.0mm (G)",
+    yarnWeight: "DK",
+    yarnType: "Paintbox Yarns Baby DK (multiple colors)",
+    emoji: "🐇",
+    color: "#F0D5C9",
+    credit: "Paintbox Yarns (LoveCrafts)",
+    creditUrl: "https://www.lovecrafts.com/en-gb/p/snuggle-bunny-in-paintbox-yarns-baby-dk-downloadable-pdf",
+    images: [
+      "Blankets/Snuggle Bunny Blanket/bedbe414-217f-49f7-bf04-d5c7e7d665f8.jpg_0_-_832x832.avif"
+    ],
+    materials: [
+      { item: "Paintbox Yarns Baby DK — main color", quantity: "3-4 balls" },
+      { item: "Paintbox Yarns Baby DK — contrast color(s)", quantity: "2-3 balls" },
+      { item: "Paintbox Yarns Baby DK — bunny color", quantity: "1 ball" },
+      { item: "4.0mm crochet hook", quantity: "1" },
+      { item: "Yarn needle", quantity: "1" },
+      { item: "Scissors", quantity: "1" },
+      { item: "Stitch markers", quantity: "4" }
+    ],
+    abbreviations: [
+      { abbr: "ch", meaning: "Chain" },
+      { abbr: "sc", meaning: "Single crochet" },
+      { abbr: "dc", meaning: "Double crochet" },
+      { abbr: "sl st", meaning: "Slip stitch" },
+      { abbr: "sk", meaning: "Skip" },
+      { abbr: "sp", meaning: "Space" }
+    ],
+    steps: [
+      { title: "About This Pattern", text: "The Snuggle Bunny Blanket is a baby blanket pattern from LoveCrafts, designed for Paintbox Yarns Baby DK. It features a bunny design worked into a soft, cozy blanket.\n\nSource: LoveCrafts\nFile: Saved HTML page in the Snuggle Bunny Blanket folder\n\nNote: The full pattern is available as a downloadable PDF from the LoveCrafts website." },
+      { title: "General Construction", text: "The blanket is typically worked flat in rows using DK weight baby yarn. The bunny motif may be worked using intarsia or colorwork techniques, or appliqued separately.\n\nFinished size is suitable for a baby/infant blanket.\nUse the Baby DK weight yarn for a soft, gentle fabric appropriate for babies." },
+      { title: "Tips for Baby Blankets", text: "1. Always use baby-safe, machine-washable yarn.\n2. Ensure tension is consistent for an even fabric.\n3. Block the finished blanket for a professional look.\n4. Consider adding a border for a polished finish.\n5. Weave in all ends very securely — babies pull on everything!\n\nRefer to the saved pattern page for complete instructions." }
+    ]
+  },
+  {
+    id: 22,
+    name: "Easy Crochet Beanie",
+    category: "Wearables",
+    difficulty: "Beginner",
+    description: "A simple, beautiful beanie worked sideways with back loop slip stitches for a cozy ribbed texture. Easily adjustable to any head size!",
+    estimatedTime: "3-6 hours",
+    hookSize: "5.0mm (H)",
+    yarnWeight: "Worsted",
+    yarnType: "Caron Simply Soft (any color)",
+    emoji: "🧢",
+    color: "#6E7B8B",
+    credit: "Daisy Farm Crafts",
+    creditUrl: "https://daisyfarmcrafts.com/easy-crochet-beanie/",
+    images: [
+      "Wearables/Beanie/IMG_0705-985x1024.jpg",
+      "Wearables/Beanie/IMG_0707-1152x1536.jpg"
+    ],
+    materials: [
+      { item: "Caron Simply Soft yarn — any color", quantity: "1 skein" },
+      { item: "5.0mm (H) crochet hook", quantity: "1" },
+      { item: "Tapestry needle", quantity: "1" },
+      { item: "Scissors", quantity: "1" },
+      { item: "Label (optional)", quantity: "1" }
+    ],
+    abbreviations: [
+      { abbr: "ch", meaning: "Chain" },
+      { abbr: "sl st", meaning: "Back loop slip stitch: insert hook into back loop, yarn over, pull through stitch and loop on hook" },
+      { abbr: "sc", meaning: "Back loop single crochet: insert hook into back loop, yarn over, pull up loop, yarn over, pull through two loops" },
+      { abbr: "BLO", meaning: "Back loop only (used throughout this pattern)" }
+    ],
+    steps: [
+      { title: "Sizing & Foundation Chain", text: "This hat is worked sideways in rows, then seamed.\n\nMake a chain to the length of the hat height you need.\nGuideline: measure nose tip to crown, add 3 inches for the fold-up brim.\nFor a slouchy hat, add even more length.\n\nSize chart (approximate chain lengths):\n• Preemie: ~30 ch\n• Newborn-3 months: ~35 ch\n• 3-6 months: ~37 ch\n• 6-12 months: ~40 ch\n• Toddler: ~43 ch\n• Child: ~46 ch\n• Adult: ~50 ch" },
+      { title: "Row 1 (Foundation Row)", text: "Beginning in the second chain from the hook:\nWork 1 SL ST under the back loop.\nWork 1 SL ST into each of the next 4 chains (5 sl sts total — this forms the gathered brim).\nSC into each remaining chain to the end.\nCH 1 and turn." },
+      { title: "Row 2", text: "Work 1 SC into the back loop of each SC stitch.\nWork 1 SL ST into the back loop of each of the remaining 5 stitches.\nCH 1 and turn.\n\nImportant: Keep your slip stitches loose, especially the last one before you chain and turn. This prevents the top from getting too tight." },
+      { title: "Row 3", text: "Work 1 SL ST into the back loop of each SL ST (5 stitches).\nWork 1 SC into the back loop of each SC to the end of the row.\nCH 1 and turn." },
+      { title: "Repeat to Size", text: "Repeat rows 2 and 3 until the hat measures 3 inches LESS than the circumference of the head.\n\nApproximate row counts:\n• Baby (~17\" circumference): ~62 rows\n• Toddler (~19\"): ~70 rows\n• Child (~20\"): ~74 rows\n• Adult (~22\"): ~82 rows\n\nThe hat will stretch, so making it slightly smaller ensures a snug fit.\nEnd the last row on Row 2 instructions so the yarn tail is at the top of the hat." },
+      { title: "Finishing & Assembly", text: "1. Tie off leaving a long tail for sewing.\n2. Thread tail through tapestry needle.\n3. Weave in and out of the top edge (the slip stitch side) to gather it closed — pull tight and secure.\n4. Sew the two side edges together to form a tube.\n5. Tie off and weave in all ends.\n6. Roll up the brim to desired height.\n7. Attach label if desired.\n\nThe back loop slip stitches create a beautiful ribbed texture that looks knitted!\n\nPattern from Daisy Farm Crafts." }
+    ]
+  }
+];
+
+/* ----- State Management with localStorage ----- */
+const STATE_KEY = 'crochetCompanion';
+
+function loadState() {
+  try {
+    const saved = localStorage.getItem(STATE_KEY);
+    if (saved) return JSON.parse(saved);
+  } catch (e) { console.warn('Failed to load state:', e); }
+  return { favorites: [], projects: [], materialOwnership: {} };
+}
+
+function saveState() {
+  try {
+    localStorage.setItem(STATE_KEY, JSON.stringify(appState));
+  } catch (e) { console.warn('Failed to save state:', e); }
+}
+
+let appState = loadState();
+
+/* Ensure data integrity */
+if (!Array.isArray(appState.favorites)) appState.favorites = [];
+if (!Array.isArray(appState.projects)) appState.projects = [];
+if (!appState.materialOwnership) appState.materialOwnership = {};
+
+/* ----- Helper Functions ----- */
+
+function isFavorite(patternId) {
+  return appState.favorites.includes(patternId);
+}
+
+function toggleFavorite(patternId) {
+  const idx = appState.favorites.indexOf(patternId);
+  if (idx >= 0) appState.favorites.splice(idx, 1);
+  else appState.favorites.push(patternId);
+  saveState();
+  updateBadges();
+}
+
+function getProject(patternId) {
+  return appState.projects.find(p => p.patternId === patternId);
+}
+
+function addProject(patternId) {
+  if (getProject(patternId)) return;
+  const pattern = PATTERNS.find(p => p.id === patternId);
+  if (!pattern) return;
+  appState.projects.push({
+    patternId,
+    status: 'not-started',
+    stepsCompleted: [],
+    notes: '',
+    dateAdded: new Date().toISOString()
+  });
+  saveState();
+  updateBadges();
+}
+
+function removeProject(patternId) {
+  appState.projects = appState.projects.filter(p => p.patternId !== patternId);
+  saveState();
+  updateBadges();
+}
+
+function updateProjectStatus(patternId, status) {
+  const proj = getProject(patternId);
+  if (proj) { proj.status = status; saveState(); }
+}
+
+function toggleStep(patternId, stepIndex) {
+  const proj = getProject(patternId);
+  if (!proj) return;
+  const idx = proj.stepsCompleted.indexOf(stepIndex);
+  if (idx >= 0) proj.stepsCompleted.splice(idx, 1);
+  else proj.stepsCompleted.push(stepIndex);
+  saveState();
+}
+
+function updateNotes(patternId, notes) {
+  const proj = getProject(patternId);
+  if (proj) { proj.notes = notes; saveState(); }
+}
+
+function toggleMaterialOwned(key) {
+  appState.materialOwnership[key] = !appState.materialOwnership[key];
+  saveState();
+}
+
+function getProgressPercent(patternId) {
+  const proj = getProject(patternId);
+  const pattern = PATTERNS.find(p => p.id === patternId);
+  if (!proj || !pattern) return 0;
+  return Math.round((proj.stepsCompleted.length / pattern.steps.length) * 100);
+}
+
+/* ----- Badge Updates ----- */
+function updateBadges() {
+  const favBadge = document.getElementById('favBadge');
+  const projBadge = document.getElementById('projBadge');
+  if (appState.favorites.length > 0) {
+    favBadge.textContent = appState.favorites.length;
+    favBadge.style.display = 'flex';
+  } else {
+    favBadge.style.display = 'none';
+  }
+  if (appState.projects.length > 0) {
+    projBadge.textContent = appState.projects.length;
+    projBadge.style.display = 'flex';
+  } else {
+    projBadge.style.display = 'none';
+  }
+}
+
+/* ----- Navigation ----- */
+const navBtns = document.querySelectorAll('.nav-btn');
+const pages = document.querySelectorAll('.page');
+
+navBtns.forEach(btn => {
+  btn.addEventListener('click', () => {
+    const target = btn.dataset.page;
+    navBtns.forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    pages.forEach(p => p.classList.toggle('active', p.id === `page-${target}`));
+
+    /* Render the target page */
+    if (target === 'favorites') renderFavorites();
+    else if (target === 'projects') renderProjects();
+    else if (target === 'materials') renderMaterials();
+    else if (target === 'browse') renderBrowse();
+  });
+});
+
+/* ----- Category Chips ----- */
+const categories = ['All', 'Amigurumi', 'Home Decor', 'Wearables', 'Accessories', 'Blankets', 'Beginner Projects'];
+let activeCategory = 'All';
+
+function renderCategoryChips() {
+  const container = document.getElementById('categoryChips');
+  container.innerHTML = categories.map(cat =>
+    `<button class="chip ${cat === activeCategory ? 'active' : ''}" onclick="selectCategory('${cat}')">${cat}</button>`
+  ).join('');
+}
+
+function selectCategory(cat) {
+  activeCategory = cat;
+  renderCategoryChips();
+  renderBrowse();
+}
+
+/* ----- Pattern Card HTML ----- */
+function createPatternCard(pattern) {
+  const fav = isFavorite(pattern.id);
+  const proj = getProject(pattern.id);
+  const diffClass = `badge-difficulty-${pattern.difficulty.toLowerCase()}`;
+
+  return `
+    <div class="pattern-card" onclick="openPattern(${pattern.id})">
+      ${pattern.images && pattern.images.length > 0
+        ? `<img class="card-image" src="${pattern.images[0]}" alt="${pattern.name}" onerror="this.outerHTML='<div class=\\'card-image\\' style=\\'background:linear-gradient(135deg,${pattern.color}33,${pattern.color}66)\\'><span>${pattern.emoji}</span></div>'">`
+        : `<div class="card-image" style="background: linear-gradient(135deg, ${pattern.color}33, ${pattern.color}66);"><span>${pattern.emoji}</span></div>`
+      }
+      <div class="card-body">
+        <h3>${pattern.name}</h3>
+        <div class="card-meta">
+          <span class="badge badge-category">${pattern.category}</span>
+          <span class="badge ${diffClass}">${pattern.difficulty}</span>
+          <span class="badge badge-time">${pattern.estimatedTime}</span>
+        </div>
+        <p class="card-desc">${pattern.description}</p>
+        ${pattern.credit ? `<div style="font-size:0.72rem;color:var(--primary-dark);margin-bottom:6px;">✏️ Design by <strong>${pattern.credit}</strong></div>` : ''}
+        <div class="card-details">
+          <span>🪝 ${pattern.hookSize}</span>
+          <span>🧶 ${pattern.yarnWeight}</span>
+        </div>
+        <div class="card-actions" onclick="event.stopPropagation()">
+          <button class="btn btn-outline btn-small btn-fav ${fav ? 'active' : ''}" onclick="handleFav(${pattern.id}, this)">
+            ${fav ? '❤️' : '🤍'} ${fav ? 'Saved' : 'Save'}
+          </button>
+          <button class="btn btn-primary btn-small" onclick="openPattern(${pattern.id})">
+            📖 View
+          </button>
+          <button class="btn ${proj ? 'btn-success' : 'btn-secondary'} btn-small" onclick="handleAddProject(${pattern.id}, this)">
+            ${proj ? '✅ Added' : '📋 Plan'}
+          </button>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+/* ----- Event Handlers for Card Buttons ----- */
+function handleFav(id, btn) {
+  toggleFavorite(id);
+  /* Re-render current page */
+  const activePage = document.querySelector('.page.active').id;
+  if (activePage === 'page-favorites') renderFavorites();
+  else renderBrowse();
+}
+
+function handleAddProject(id, btn) {
+  if (getProject(id)) {
+    openPattern(id);
+    return;
+  }
+  addProject(id);
+  renderBrowse();
+}
+
+/* ----- Browse Page Rendering ----- */
+function renderBrowse() {
+  const search = document.getElementById('searchInput').value.toLowerCase();
+  const diffFilter = document.getElementById('filterDifficulty').value;
+  const yarnFilter = document.getElementById('filterYarnWeight').value;
+  const timeFilter = document.getElementById('filterTime').value;
+
+  let filtered = PATTERNS.filter(p => {
+    if (activeCategory !== 'All' && p.category !== activeCategory) return false;
+    if (diffFilter && p.difficulty !== diffFilter) return false;
+    if (yarnFilter && p.yarnWeight !== yarnFilter) return false;
+    if (timeFilter && p.estimatedTime !== timeFilter) return false;
+    if (search) {
+      const haystack = `${p.name} ${p.category} ${p.description} ${p.yarnType} ${p.difficulty}`.toLowerCase();
+      if (!haystack.includes(search)) return false;
+    }
+    return true;
+  });
+
+  document.getElementById('browseGrid').innerHTML = filtered.length
+    ? filtered.map(p => createPatternCard(p)).join('')
+    : '<div class="empty-state"><div class="empty-icon">🔍</div><p>No patterns match your search. Try adjusting your filters!</p></div>';
+}
+
+/* Search & filter listeners */
+document.getElementById('searchInput').addEventListener('input', renderBrowse);
+document.getElementById('filterDifficulty').addEventListener('change', renderBrowse);
+document.getElementById('filterYarnWeight').addEventListener('change', renderBrowse);
+document.getElementById('filterTime').addEventListener('change', renderBrowse);
+
+/* ----- Favorites Page ----- */
+function renderFavorites() {
+  const grid = document.getElementById('favoritesGrid');
+  const empty = document.getElementById('favoritesEmpty');
+  const favPatterns = PATTERNS.filter(p => isFavorite(p.id));
+
+  if (favPatterns.length === 0) {
+    grid.innerHTML = '';
+    empty.style.display = 'block';
+  } else {
+    empty.style.display = 'none';
+    grid.innerHTML = favPatterns.map(p => createPatternCard(p)).join('');
+  }
+}
+
+/* ----- My Projects Page ----- */
+function renderProjects() {
+  const container = document.getElementById('projectsList');
+  const empty = document.getElementById('projectsEmpty');
+
+  if (appState.projects.length === 0) {
+    container.innerHTML = '';
+    empty.style.display = 'block';
+    return;
+  }
+  empty.style.display = 'none';
+
+  container.innerHTML = appState.projects.map(proj => {
+    const pattern = PATTERNS.find(p => p.id === proj.patternId);
+    if (!pattern) return '';
+    const progress = getProgressPercent(proj.patternId);
+    const statusLabels = { 'not-started': 'Not Started', 'in-progress': 'In Progress', 'finished': 'Finished' };
+    const statusColors = { 'not-started': '#7a7a7a', 'in-progress': '#e9c46a', 'finished': '#6a9f7d' };
+
+    return `
+      <div class="project-card">
+        <div style="display:flex; justify-content:space-between; align-items:start;">
+          <div>
+            <h3>${pattern.emoji} ${pattern.name}</h3>
+            <div class="project-meta">
+              <span class="badge badge-category">${pattern.category}</span>
+              <span style="color:${statusColors[proj.status]}; font-weight:600;">${statusLabels[proj.status]}</span>
+              &middot; Added ${new Date(proj.dateAdded).toLocaleDateString()}
+            </div>
+          </div>
+          <div style="display:flex; gap:6px;">
+            <button class="btn btn-primary btn-small" onclick="openPattern(${pattern.id})">📖 Open</button>
+            <button class="btn btn-outline btn-small" onclick="if(confirm('Remove this project?')){removeProject(${pattern.id}); renderProjects();}">🗑️</button>
+          </div>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill" style="width:${progress}%"></div>
+        </div>
+        <div style="display:flex; justify-content:space-between; font-size:0.78rem; color:var(--text-light);">
+          <span>${progress}% complete (${proj.stepsCompleted.length}/${pattern.steps.length} steps)</span>
+          <select class="project-status-select" style="font-size:0.75rem; padding:3px 8px;" onchange="updateProjectStatus(${pattern.id}, this.value); renderProjects();">
+            <option value="not-started" ${proj.status === 'not-started' ? 'selected' : ''}>Not Started</option>
+            <option value="in-progress" ${proj.status === 'in-progress' ? 'selected' : ''}>In Progress</option>
+            <option value="finished" ${proj.status === 'finished' ? 'selected' : ''}>Finished</option>
+          </select>
+        </div>
+        ${proj.notes ? `<div style="margin-top:8px; padding:8px; background:var(--bg); border-radius:8px; font-size:0.8rem; color:var(--text-light);">📝 ${proj.notes}</div>` : ''}
+      </div>
+    `;
+  }).join('');
+}
+
+/* ----- Materials Page ----- */
+function renderMaterials() {
+  const container = document.getElementById('materialsList');
+  const empty = document.getElementById('materialsEmpty');
+  const summaryEl = document.getElementById('shoppingSummary');
+  const shoppingEl = document.getElementById('shoppingItems');
+
+  if (appState.projects.length === 0) {
+    container.innerHTML = '';
+    empty.style.display = 'block';
+    summaryEl.style.display = 'none';
+    return;
+  }
+  empty.style.display = 'none';
+
+  /* Aggregate all materials and show per-project and shopping list */
+  const needed = [];
+  let html = '';
+
+  appState.projects.forEach(proj => {
+    const pattern = PATTERNS.find(p => p.id === proj.patternId);
+    if (!pattern) return;
+
+    html += `<div class="material-group">
+      <h3>${pattern.emoji} ${pattern.name}</h3>`;
+
+    pattern.materials.forEach((mat, i) => {
+      const key = `${proj.patternId}-${i}`;
+      const owned = appState.materialOwnership[key] || false;
+      if (!owned) needed.push({ ...mat, project: pattern.name });
+
+      html += `
+        <div class="material-item">
+          <div>
+            <span style="font-weight:500;">${mat.item}</span>
+            <span style="color:var(--text-light);"> — ${mat.quantity}</span>
+          </div>
+          <button class="material-owned ${owned ? 'yes' : 'no'}" onclick="toggleMaterialOwned('${key}'); renderMaterials();">
+            ${owned ? '✅ Owned' : '🛒 Need'}
+          </button>
+        </div>`;
+    });
+
+    html += '</div>';
+  });
+
+  container.innerHTML = html;
+
+  /* Shopping summary */
+  if (needed.length > 0) {
+    summaryEl.style.display = 'block';
+    shoppingEl.innerHTML = needed.map(m =>
+      `<div style="font-size:0.82rem; padding:4px 0; border-bottom:1px solid rgba(244,162,97,0.2);">
+        <strong>${m.item}</strong> (${m.quantity}) — for ${m.project}
+      </div>`
+    ).join('');
+  } else {
+    summaryEl.style.display = 'none';
+  }
+}
+
+/* ----- Pattern Detail Modal ----- */
+function openPattern(patternId) {
+  const pattern = PATTERNS.find(p => p.id === patternId);
+  if (!pattern) return;
+
+  const proj = getProject(patternId);
+  const fav = isFavorite(patternId);
+
+  document.getElementById('modalTitle').textContent = pattern.name;
+
+  let bodyHTML = `
+    ${pattern.images && pattern.images.length > 0
+      ? `<img class="modal-image" src="${pattern.images[0]}" alt="${pattern.name}" style="width:100%;height:280px;object-fit:cover;border-radius:var(--radius-sm);margin-bottom:16px;" onerror="this.outerHTML='<div class=\\'modal-image\\' style=\\'background:linear-gradient(135deg,${pattern.color}44,${pattern.color}88)\\'><span>${pattern.emoji}</span></div>'">`
+        + (pattern.images.length > 1
+          ? `<div style="display:flex;gap:8px;overflow-x:auto;margin-bottom:16px;padding-bottom:4px;">${pattern.images.map((img, i) => `<img src="${img}" alt="${pattern.name} photo ${i+1}" style="width:100px;height:80px;object-fit:cover;border-radius:8px;cursor:pointer;border:2px solid ${i===0?'var(--primary)':'transparent'};flex-shrink:0;" onclick="this.parentElement.previousElementSibling.src=this.src; this.parentElement.querySelectorAll('img').forEach(el=>el.style.borderColor='transparent'); this.style.borderColor='var(--primary)';">`).join('')}</div>`
+          : '')
+      : `<div class="modal-image" style="background: linear-gradient(135deg, ${pattern.color}44, ${pattern.color}88);"><span>${pattern.emoji}</span></div>`
+    }
+
+    <div class="card-meta" style="margin-bottom:12px;">
+      <span class="badge badge-category">${pattern.category}</span>
+      <span class="badge badge-difficulty-${pattern.difficulty.toLowerCase()}">${pattern.difficulty}</span>
+      <span class="badge badge-time">${pattern.estimatedTime}</span>
+    </div>
+
+    <p style="margin-bottom:16px; font-size:0.9rem; color:var(--text-light);">${pattern.description}</p>
+
+    ${pattern.credit ? `<div style="padding:10px 14px; background:var(--bg); border-radius:var(--radius-sm); margin-bottom:16px; font-size:0.85rem; display:flex; align-items:center; gap:8px;">
+      <span>✏️</span>
+      <span>Pattern by <strong>${pattern.credit}</strong>${pattern.creditUrl ? ` — <a href="${pattern.creditUrl}" target="_blank" rel="noopener noreferrer" style="color:var(--primary); text-decoration:underline;">View original pattern</a>` : ''}</span>
+    </div>` : ''}
+
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:16px; font-size:0.85rem;">
+      <div style="padding:8px 12px; background:var(--bg); border-radius:8px;">🪝 <strong>Hook:</strong> ${pattern.hookSize}</div>
+      <div style="padding:8px 12px; background:var(--bg); border-radius:8px;">🧶 <strong>Yarn:</strong> ${pattern.yarnWeight}</div>
+      <div style="padding:8px 12px; background:var(--bg); border-radius:8px; grid-column:1/-1;">🎨 <strong>Yarn Type:</strong> ${pattern.yarnType}</div>
+    </div>
+  `;
+
+  /* Abbreviations */
+  bodyHTML += `
+    <div class="modal-section">
+      <h3>📖 Stitch Abbreviations</h3>
+      <div class="abbrev-grid">
+        ${pattern.abbreviations.map(a => `
+          <div class="abbrev-item"><strong>${a.abbr}</strong> <span>${a.meaning}</span></div>
+        `).join('')}
+      </div>
+    </div>
+  `;
+
+  /* Materials */
+  bodyHTML += `
+    <div class="modal-section">
+      <h3>🧺 Materials</h3>
+      <ul class="materials-list">
+        ${pattern.materials.map((m, i) => {
+          if (proj) {
+            const key = `${patternId}-${i}`;
+            const owned = appState.materialOwnership[key] || false;
+            return `<li>
+              <button class="material-owned ${owned ? 'yes' : 'no'}" onclick="toggleMaterialOwned('${key}'); openPattern(${patternId});">${owned ? '✅' : '⬜'}</button>
+              <span>${m.item} — <em>${m.quantity}</em></span>
+            </li>`;
+          }
+          return `<li><span style="color:var(--primary);">•</span> ${m.item} — <em>${m.quantity}</em></li>`;
+        }).join('')}
+      </ul>
+    </div>
+  `;
+
+  /* Steps with progress tracking */
+  bodyHTML += `
+    <div class="modal-section">
+      <h3>📝 Pattern Instructions</h3>
+      ${pattern.steps.map((step, i) => {
+        const done = proj ? proj.stepsCompleted.includes(i) : false;
+        return `
+          <div class="step-item">
+            <div class="step-header" onclick="${proj ? `toggleStep(${patternId}, ${i}); openPattern(${patternId});` : ''}">
+              <div class="step-check ${done ? 'done' : ''}" style="${proj ? 'cursor:pointer;' : 'opacity:0.4;'}">${done ? '✓' : ''}</div>
+              <span class="step-label ${done ? 'done' : ''}">Step ${i + 1}: ${step.title}</span>
+            </div>
+            <div class="step-text">${step.text}</div>
+            ${step.images ? `<div style="display:flex;gap:8px;flex-wrap:wrap;margin-left:30px;margin-top:8px;">${step.images.map(img => `<img src="${img}" alt="Step illustration" style="max-width:200px;max-height:180px;object-fit:cover;border-radius:8px;cursor:pointer;border:1px solid var(--border);" onclick="event.stopPropagation(); window.open(this.src, '_blank');">`).join('')}</div>` : ''}
+          </div>
+        `;
+      }).join('')}
+    </div>
+  `;
+
+  /* Project status & notes (if project exists) */
+  if (proj) {
+    const progress = getProgressPercent(patternId);
+    bodyHTML += `
+      <div class="modal-section">
+        <h3>📊 Project Progress</h3>
+        <div class="progress-bar" style="margin-bottom:12px;">
+          <div class="progress-fill" style="width:${progress}%"></div>
+        </div>
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+          <span style="font-size:0.85rem;">${progress}% complete</span>
+          <select class="project-status-select" onchange="updateProjectStatus(${patternId}, this.value);">
+            <option value="not-started" ${proj.status === 'not-started' ? 'selected' : ''}>Not Started</option>
+            <option value="in-progress" ${proj.status === 'in-progress' ? 'selected' : ''}>In Progress</option>
+            <option value="finished" ${proj.status === 'finished' ? 'selected' : ''}>Finished</option>
+          </select>
+        </div>
+        <h3>📝 Personal Notes</h3>
+        <textarea class="notes-area" placeholder="Add your notes here... (yarn colors, modifications, row count reminders...)"
+          onblur="updateNotes(${patternId}, this.value)">${proj.notes || ''}</textarea>
+      </div>
+    `;
+  }
+
+  /* Action buttons */
+  bodyHTML += `
+    <div class="modal-actions">
+      <button class="btn ${fav ? 'btn-fav active' : 'btn-outline'}" onclick="toggleFavorite(${patternId}); openPattern(${patternId});">
+        ${fav ? '❤️ Remove Favorite' : '🤍 Add to Favorites'}
+      </button>
+      ${proj
+        ? `<button class="btn btn-outline" onclick="if(confirm('Remove from projects?')){removeProject(${patternId}); openPattern(${patternId});}">🗑️ Remove Project</button>`
+        : `<button class="btn btn-success" onclick="addProject(${patternId}); openPattern(${patternId});">📋 Add to Projects</button>`
+      }
+    </div>
+  `;
+
+  document.getElementById('modalBody').innerHTML = bodyHTML;
+  document.getElementById('patternModal').classList.add('show');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal() {
+  document.getElementById('patternModal').classList.remove('show');
+  document.body.style.overflow = '';
+  /* Re-render current active page to reflect any changes made in modal */
+  const activePage = document.querySelector('.page.active').id;
+  if (activePage === 'page-browse') renderBrowse();
+  else if (activePage === 'page-favorites') renderFavorites();
+  else if (activePage === 'page-projects') renderProjects();
+  else if (activePage === 'page-materials') renderMaterials();
+}
+
+/* Close modal on overlay click */
+document.getElementById('patternModal').addEventListener('click', (e) => {
+  if (e.target === e.currentTarget) closeModal();
+});
+
+/* Close modal on Escape key */
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') closeModal();
+});
+
+/* ----- Initial Render ----- */
+renderCategoryChips();
+renderBrowse();
+updateBadges();
+</script>
+</body>
+</html>
