@@ -1622,6 +1622,8 @@ function renderBrowse() {
     return true;
   });
 
+  filtered.sort((a, b) => a.name.localeCompare(b.name));
+
   document.getElementById('browseGrid').innerHTML = filtered.length
     ? filtered.map(p => createPatternCard(p)).join('')
     : '<div class="empty-state"><div class="empty-icon">🔍</div><p>No patterns match your search. Try adjusting your filters!</p></div>';
