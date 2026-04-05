@@ -558,6 +558,192 @@ body {
   margin-bottom: 8px;
 }
 
+/* ===== My Equipment ===== */
+.equipment-section {
+  margin-bottom: 20px;
+}
+.equipment-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+.equipment-header h3 {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text);
+}
+.btn-add-equipment {
+  padding: 6px 14px;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: var(--primary);
+  color: white;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background var(--transition);
+}
+.btn-add-equipment:hover { background: var(--primary-dark); }
+.equipment-form {
+  background: var(--bg-card);
+  border-radius: var(--radius);
+  padding: 14px;
+  box-shadow: var(--shadow);
+  margin-bottom: 12px;
+}
+.equipment-form input {
+  width: 100%;
+  padding: 10px 12px;
+  border: 2px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-size: 0.88rem;
+  margin-bottom: 8px;
+  outline: none;
+  transition: border-color var(--transition);
+}
+.equipment-form input:focus { border-color: var(--primary); }
+.equipment-form-actions {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+}
+.equipment-form-actions button {
+  padding: 6px 14px;
+  border: none;
+  border-radius: var(--radius-sm);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition);
+}
+.btn-save { background: var(--success); color: white; }
+.btn-save:hover { opacity: 0.9; }
+.btn-cancel { background: var(--border); color: var(--text); }
+.btn-cancel:hover { background: #d5ccc4; }
+.equipment-card {
+  background: var(--bg-card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  margin-bottom: 8px;
+}
+.equipment-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 14px;
+  font-size: 0.88rem;
+}
+.equipment-item-info {
+  flex: 1;
+  min-width: 0;
+}
+.equipment-item-name {
+  font-weight: 600;
+}
+.equipment-item-qty {
+  color: var(--text-light);
+  font-size: 0.8rem;
+}
+.equipment-item-actions {
+  display: flex;
+  gap: 6px;
+  flex-shrink: 0;
+}
+.equipment-item-actions button {
+  padding: 4px 8px;
+  border: none;
+  border-radius: 8px;
+  font-size: 0.72rem;
+  cursor: pointer;
+  transition: all var(--transition);
+}
+.btn-edit { background: var(--info); color: white; }
+.btn-edit:hover { opacity: 0.85; }
+.btn-delete { background: #e76f6f; color: white; }
+.btn-delete:hover { opacity: 0.85; }
+
+/* ===== Row Counter ===== */
+.row-counter {
+  background: linear-gradient(135deg, #f0e6f6, #e8dff0);
+  border: 2px solid var(--primary-light);
+  border-radius: var(--radius);
+  padding: 16px;
+  margin-bottom: 16px;
+  text-align: center;
+}
+.row-counter h4 {
+  font-size: 0.9rem;
+  color: var(--primary-dark);
+  margin-bottom: 10px;
+}
+.row-counter-display {
+  font-size: 2.5rem;
+  font-weight: 800;
+  color: var(--primary-dark);
+  margin-bottom: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.row-counter-controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+}
+.row-counter-btn {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: none;
+  font-size: 1.4rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all var(--transition);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.row-counter-btn.minus {
+  background: var(--primary-light);
+  color: var(--primary-dark);
+}
+.row-counter-btn.minus:hover { background: #ddb8c0; }
+.row-counter-btn.plus {
+  background: var(--primary);
+  color: white;
+}
+.row-counter-btn.plus:hover { background: var(--primary-dark); }
+.row-counter-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+.row-counter-reset {
+  padding: 4px 12px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg-card);
+  color: var(--text-light);
+  font-size: 0.72rem;
+  cursor: pointer;
+  transition: all var(--transition);
+}
+.row-counter-reset:hover { background: var(--border); color: var(--text); }
+.row-counter-label {
+  margin-top: 8px;
+}
+.row-counter-label input {
+  width: 100%;
+  max-width: 220px;
+  padding: 6px 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 0.8rem;
+  text-align: center;
+  outline: none;
+  transition: border-color var(--transition);
+}
+.row-counter-label input:focus { border-color: var(--primary); }
+
 /* ===== Responsive ===== */
 @media (max-width: 600px) {
   .cards-grid {
@@ -642,7 +828,19 @@ body {
 
 <!-- ===== Materials Page ===== -->
 <section id="page-materials" class="page">
-  <h2 class="section-title">🛒 Materials List</h2>
+  <div class="equipment-section">
+    <div class="equipment-header">
+      <h3>🧰 My Equipment</h3>
+      <button class="btn-add-equipment" onclick="showEquipmentForm()">+ Add Item</button>
+    </div>
+    <div id="equipmentForm" style="display:none;"></div>
+    <div id="equipmentList"></div>
+    <div class="empty-state" id="equipmentEmpty" style="display:none;">
+      <div class="empty-icon">🧰</div>
+      <p>No equipment yet. Add your hooks, needles, and other tools!</p>
+    </div>
+  </div>
+  <h2 class="section-title">🛒 Project Materials</h2>
   <div id="shoppingSummary" class="shopping-summary" style="display:none;">
     <h3>🛍️ Shopping Summary</h3>
     <div id="shoppingItems"></div>
@@ -650,7 +848,7 @@ body {
   <div id="materialsList"></div>
   <div class="empty-state" id="materialsEmpty" style="display:none;">
     <div class="empty-icon">🧺</div>
-    <p>No materials to show. Start a project to see materials here.</p>
+    <p>No project materials to show. Start a project to see materials here.</p>
   </div>
 </section>
 
@@ -1393,6 +1591,361 @@ const PATTERNS = [
       { title: "Repeat to Size", text: "Repeat rows 2 and 3 until the hat measures 3 inches LESS than the circumference of the head.\n\nApproximate row counts:\n• Baby (~17\" circumference): ~62 rows\n• Toddler (~19\"): ~70 rows\n• Child (~20\"): ~74 rows\n• Adult (~22\"): ~82 rows\n\nThe hat will stretch, so making it slightly smaller ensures a snug fit.\nEnd the last row on Row 2 instructions so the yarn tail is at the top of the hat." },
       { title: "Finishing & Assembly", text: "1. Tie off leaving a long tail for sewing.\n2. Thread tail through tapestry needle.\n3. Weave in and out of the top edge (the slip stitch side) to gather it closed — pull tight and secure.\n4. Sew the two side edges together to form a tube.\n5. Tie off and weave in all ends.\n6. Roll up the brim to desired height.\n7. Attach label if desired.\n\nThe back loop slip stitches create a beautiful ribbed texture that looks knitted!\n\nPattern from Daisy Farm Crafts." }
     ]
+  },
+  {
+    id: 23,
+    name: "Mini Frog",
+    category: "Amigurumi",
+    difficulty: "Beginner",
+    description: "A tiny, round frog with a white belly patch and adorable little legs. Part of the Mini Amigurumi Woodland collection.",
+    estimatedTime: "1-3 hours",
+    hookSize: "2.5mm (B)",
+    yarnWeight: "DK",
+    yarnType: "DK yarn (green, white)",
+    emoji: "🐸",
+    color: "#8DB600",
+    credit: "Julia Chiang",
+    creditUrl: "",
+    images: [
+      "Amigurumi Designs/Frog/1000030992.jpg"
+    ],
+    materials: [
+      { item: "DK yarn — green", quantity: "small amount" },
+      { item: "DK yarn — white", quantity: "small amount" },
+      { item: "2.5mm crochet hook", quantity: "1" },
+      { item: "Safety eyes 4mm", quantity: "2" },
+      { item: "Polyester stuffing", quantity: "small amount" },
+      { item: "Yarn needle", quantity: "1" },
+      { item: "Black embroidery thread", quantity: "small amount" },
+      { item: "Pink embroidery thread", quantity: "small amount" }
+    ],
+    abbreviations: [
+      { abbr: "sc", meaning: "Single crochet" },
+      { abbr: "inc", meaning: "Increase (2 sc in one stitch)" },
+      { abbr: "dec", meaning: "Invisible decrease" },
+      { abbr: "MR", meaning: "Magic ring (adjustable ring)" },
+      { abbr: "ch", meaning: "Chain" },
+      { abbr: "hdc", meaning: "Half double crochet" },
+      { abbr: "dc", meaning: "Double crochet" },
+      { abbr: "tr", meaning: "Treble crochet" }
+    ],
+    steps: [
+      { title: "Body / Arms / Eyes", text: "Using white yarn, work 6 sc in an adjustable ring (6 sts).\nRound 1: 1 sc in each st (12 sts).\nRound 2: 1 sc in each st around (12 sts).\nRound 3: *1 sc, 2 sc in next st* x6 (18 sts).\nRound 4: *2 sc, 2 sc in next st* x6 times (24 sts).\n\nSwitch to green yarn:\nRound 5: 4 sc, 1 hdc, 6 dc (24 sts).\nRound 6: 5 sc, *1 hdc, 1 hdc in next st* x6, 7 sc, 2 sc in next st (30 sts).\n\nFirst arms: working off the side of round 7, 4 ch, beg in second ch from hook, 3 hdc, 1 sc into next st of round 7 to anchor; continue working in the round and work 5 sc to complete round 7.\n\nAfter round 7, there are a total of 34 sts, including the arms and counting the dcs. Behind each eye should be 2 unworked back loops.\n\nEyes: continue in the round, 3 sc, *2 dc tr1 in next st* twice, 5 sc, *2 dc tr1 in next st* twice, 3 sc." },
+      { title: "Second Arm & Closing", text: "Second arm: working off the side of round 7, 4 ch, beg in second ch from hook, 3 hdc, 1 sc into next st of round 7 to anchor; continue working in the round.\n\nFold the arms to the white belly, skip over the arm, and continue working as follows: *1 sc in each st to eye, fold eye inward towards the belly and 1 sc in each unworked loop from round 7* twice, 1 sc in sts to second arm, fold the arm towards the white belly, skip over arm, 1 sc in each st to end (30 sts).\n\nRounds 9-11: 1 sc in each st (30 sts).\nFinish off in the round, close opening and bury the tail." },
+      { title: "Leg (make 2)", text: "Round 1: using green yarn, work 6 sc in an adjustable ring (6 sts).\nRound 2: *2 sc, 2 sc in next st* x2 (8 sts).\nRound 3: 1 sc in each st (8 sts).\nStuff lightly. Finish off, leaving a tail to sew to the bottom of the body on the left and right." },
+      { title: "Face Details", text: "Cut out two 0.3cm (¼in) circles of black felt and glue onto the eye stalks.\n\nOptionally, glue or sew down the felt ears. Using black embroidery thread, embroider a 'Y'-shaped mouth directly between the eyes. Using pink embroidery thread, embroider cheeks on each side below the eyes." }
+    ]
+  },
+  {
+    id: 24,
+    name: "Mini Gnome",
+    category: "Amigurumi",
+    difficulty: "Intermediate",
+    description: "A charming woodland gnome with a mushroom-spotted hat and a curly yarn beard. Part of the Mini Amigurumi Woodland collection.",
+    estimatedTime: "3-6 hours",
+    hookSize: "2.5mm (B)",
+    yarnWeight: "DK",
+    yarnType: "DK yarn (red, white, grey, brown, peach)",
+    emoji: "🍄",
+    color: "#C0392B",
+    credit: "Julia Chiang",
+    creditUrl: "",
+    images: [
+      "Amigurumi Designs/Gnome/1000030988.jpg"
+    ],
+    materials: [
+      { item: "DK yarn — red", quantity: "small amount" },
+      { item: "DK yarn — white", quantity: "small amount" },
+      { item: "DK yarn — grey", quantity: "small amount" },
+      { item: "DK yarn — brown", quantity: "small amount" },
+      { item: "DK yarn — peach", quantity: "small amount" },
+      { item: "2.5mm crochet hook", quantity: "1" },
+      { item: "Polyester stuffing", quantity: "small amount" },
+      { item: "Yarn needle", quantity: "1" }
+    ],
+    abbreviations: [
+      { abbr: "sc", meaning: "Single crochet" },
+      { abbr: "inc", meaning: "Increase (2 sc in one stitch)" },
+      { abbr: "dec", meaning: "Invisible decrease" },
+      { abbr: "sc2tog", meaning: "Single crochet 2 together (decrease)" },
+      { abbr: "MR", meaning: "Magic ring (adjustable ring)" },
+      { abbr: "ch", meaning: "Chain" }
+    ],
+    steps: [
+      { title: "Body", text: "Using white yarn, work 6 sc in an adjustable ring (6 sts).\nRound 1: 6 sc in each st (6 sts).\nRound 2: 2 sc in each st (12 sts).\nRound 3: *1 sc, 2 sc in next st* x6 (18 sts).\nRound 4: *2 sc, 2 sc in next st* x6 (24 sts).\nRound 5: *1 sc, 2 sc in next st* x6 (18 sts).\nRounds 7-14: 1 sc in each st (36 sts).\nRound 15: *4 sc, sc2tog* x6 (30 sts).\nRound 16: *3 sc, sc2tog* x6 times (24 sts).\nRound 17: *2 sc, sc2tog* x6 times (18 sts).\nStuff.\nRound 18: *1 sc, sc2tog* six times (12 sts).\nRound 19: *sc2tog* six times (6 sts).\nFinish off in the round, close opening and bury the tail." },
+      { title: "Beard", text: "Wrap grey yarn around two fingers held together fourteen times. Carefully slide the wrapped yarn off your fingers. Cut the yarn loops on one end, leaving a loop, and use the loop to tie a knot around the top of the freshly-cut ends. Leave a tail for sewing the beard trim.\n\nNow cut the loops at the bottom of the tassel to create individual strands. Steam block to straighten the yarn ends if desired, and trim to even them out.\n\nUse the yarn to sew the top of the tassel to round 6 of the body, then so the bottom of the beard falls just above the bottom of the body." },
+      { title: "Nose", text: "Using peach yarn, work 6 sc in an adjustable ring (6 sts).\nRound 2: *1 sc, 2 sc in next st* twice, 2 sc (8 sts).\nRounds 3 and 4: 1 sc in each st (8 sts).\nStuff very lightly and finish off, leaving a tail for sewing. Sew the nose to the middle of the body, directly above the beard, between the strands." },
+      { title: "Hat", text: "Using red yarn, work 4 sc in an adjustable ring (4 sts).\nRound 1: 1 sc in each st (4 sts).\nRound 2: *1 sc, 2 sc in next st* twice (6 sts).\nRound 3: 1 sc in each st (6 sts).\nRound 4: *2 sc, 2 sc in next st* twice (8 sts).\nRound 5: 1 sc in each st (8 sts).\nRound 6: *1 sc, 2 sc in next st* x4 (12 sts).\nRound 7: *2 sc, 2 sc in next st* x4 (16 sts).\nRound 8: 1 sc in each st (16 sts).\nRound 9: *3 sc, 2 sc in next st* x4 (20 sts).\nRound 10: 1 sc in each st (20 sts).\nRound 11: *4 sc, 2 sc in next st* x4 (24 sts).\nRounds 12-13: *4 sc, 2 sc in next st* x4 (24 sts).\nRound 14: invisible finish off, leaving a tail for sewing. Sew the hat onto the body." },
+      { title: "Arm (make 2)", text: "Using red yarn, work 4 sc in an adjustable ring (4 sts).\nRound 1: 1 sc in each st (4 sts).\nRound 2: 2 sc in each st (6 sts).\nRounds 3-4: 1 sc in each st (6 sts).\nDo not stuff. Finish off, leaving a tail for sewing. Sew the two arms to the left and right sides of the body." },
+      { title: "Spot (make 7)", text: "Using white yarn, work 6 sc in an adjustable ring (6 sts).\nRound 1: 4 sc (4 sts).\nInvisible finish off, leaving a tail for sewing. Sew the spots onto the hat randomly." },
+      { title: "Leg (make 2)", text: "Using brown yarn, work 6 sc in an adjustable ring (6 sts).\nRound 1: 2 sc in each st (12 sts).\nRound 2: 1 sc in each st (12 sts).\nFinish off, leaving a tail for sewing. Sew the legs to the bottom of the body." }
+    ]
+  },
+  {
+    id: 25,
+    name: "Mini Koala",
+    category: "Amigurumi",
+    difficulty: "Beginner",
+    description: "A cute little grey koala with big ears and a black nose. Part of the Mini Amigurumi Woodland collection.",
+    estimatedTime: "1-3 hours",
+    hookSize: "2.5mm (B)",
+    yarnWeight: "DK",
+    yarnType: "DK yarn (grey, black)",
+    emoji: "🐨",
+    color: "#9E9E9E",
+    credit: "Julia Chiang",
+    creditUrl: "",
+    images: [
+      "Amigurumi Designs/Koala/1000030994.jpg"
+    ],
+    materials: [
+      { item: "DK yarn — grey", quantity: "small amount" },
+      { item: "DK yarn — black", quantity: "small amount" },
+      { item: "2.5mm crochet hook", quantity: "1" },
+      { item: "Safety eyes 4mm (with washers)", quantity: "2" },
+      { item: "Polyester stuffing", quantity: "small amount" },
+      { item: "Yarn needle", quantity: "1" }
+    ],
+    abbreviations: [
+      { abbr: "sc", meaning: "Single crochet" },
+      { abbr: "inc", meaning: "Increase (2 sc in one stitch)" },
+      { abbr: "dec", meaning: "Invisible decrease" },
+      { abbr: "sc2tog", meaning: "Single crochet 2 together (decrease)" },
+      { abbr: "MR", meaning: "Magic ring (adjustable ring)" }
+    ],
+    steps: [
+      { title: "Body", text: "Using grey yarn, 6 sc in an adjustable ring (6 sts).\nRound 1: 2 sc in each st (12 sts).\nRound 2: *1 sc, 2 sc in next st* x6 (18 sts).\nRound 3: *2 sc, 2 sc in next st* x6 (24 sts).\nRound 4: *7 sc, 2 sc in next st* six times (27 sts).\nRound 5: 1 sc, *3 sc, 2 sc in next st* five times, 2 sc, 2 sc in next st (30 sts).\nRounds 6-9: 1 sc in each st (30 sts).\nRound 10: *4 sc, 2 sc in next st* six times (36 sts).\nRounds 11-13: 1 sc in each st (36 sts).\nRound 14: *4 sc, sc2tog* six times (30 sts).\nRound 15: 1 sc in each st (30 sts).\nRound 16: *3 sc, sc2tog* six times (24 sts).\nStuff. Insert two 4mm (¼in) safety eyes between rounds 7 and 8, with 6 sts in between the eyes.\nRound 17: *2 sc, sc2tog* six times (18 sts).\nRound 18: *1 sc, sc2tog* six times (12 sts).\nRound 19: *sc2tog* six times (6 sts).\nFinish off in the round, close opening and bury the tail." },
+      { title: "Ear (make 2)", text: "Using grey yarn, work 8 sc in an adjustable ring (8 sts).\nRound 1: 2 sc in each st (16 sts).\nRound 2: *1 sc, 2 sc in next st* eight times (24 sts).\nDo not stuff. Finish off, leaving a tail for sewing. Flatten and sew to the left and right sides of the body between rounds 4-9, slightly curved." },
+      { title: "Nose", text: "Using black yarn:\nRound 1: 6 sc in an adjustable ring (6 sts).\nRound 2: 1 sc in each st (6 sts).\nFinish off, leaving a tail for sewing. Stuff lightly and sew between rounds 6-9, between the eyes." },
+      { title: "Arm (make 2)", text: "Using grey yarn, work 6 sc in an adjustable ring (6 sts).\nRounds 2-4: 1 sc in each st (6 sts).\nDo not stuff. Finish off, leaving a tail for sewing. Flatten and sew the arms to the middle of the body, at left and right sides." },
+      { title: "Leg (make 2)", text: "Using grey yarn, work 6 sc in an adjustable ring (6 sts).\nRound 1: *2 sc, 2 sc in next st* twice (8 sts).\nRounds 3 and 4: 1 sc in each st (8 sts).\nStuff lightly and finish off, leaving a tail for sewing. Sew the legs to the bottom of the body." }
+    ]
+  },
+  {
+    id: 26,
+    name: "Mini Red Panda",
+    category: "Amigurumi",
+    difficulty: "Intermediate",
+    description: "A detailed mini red panda with face markings, ear tufts, and a striped pattern. Part of the Mini Amigurumi Woodland collection.",
+    estimatedTime: "3-6 hours",
+    hookSize: "2.5mm (B)",
+    yarnWeight: "DK",
+    yarnType: "DK yarn (burnt orange, white, brown, black)",
+    emoji: "🦊",
+    color: "#D35400",
+    credit: "Julia Chiang",
+    creditUrl: "",
+    images: [
+      "Amigurumi Designs/Red Panda/1000030990.jpg"
+    ],
+    materials: [
+      { item: "DK yarn — burnt orange", quantity: "small amount" },
+      { item: "DK yarn — white", quantity: "small amount" },
+      { item: "DK yarn — brown", quantity: "small amount" },
+      { item: "DK yarn — black", quantity: "small amount" },
+      { item: "2.5mm crochet hook", quantity: "1" },
+      { item: "Safety eyes 4mm (with washers)", quantity: "2" },
+      { item: "Polyester stuffing", quantity: "small amount" },
+      { item: "Yarn needle", quantity: "1" },
+      { item: "Black embroidery thread", quantity: "small amount" }
+    ],
+    abbreviations: [
+      { abbr: "sc", meaning: "Single crochet" },
+      { abbr: "inc", meaning: "Increase (2 sc in one stitch)" },
+      { abbr: "dec", meaning: "Invisible decrease" },
+      { abbr: "sc2tog", meaning: "Single crochet 2 together (decrease)" },
+      { abbr: "MR", meaning: "Magic ring (adjustable ring)" },
+      { abbr: "ch", meaning: "Chain" }
+    ],
+    steps: [
+      { title: "Body", text: "Using burnt orange yarn, 6 sc in an adjustable ring (6 sts).\nRound 1: 2 sc in each st (12 sts).\nRound 2: *1 sc, 2 sc in next st* x6 (18 sts).\nRound 3: *2 sc, 2 sc in next st* x6 (24 sts).\nRound 4: *3 sc, 2 sc in next st* x6 (30 sts).\nRound 5: 1 sc, *3 sc, 2 sc in next st* x6, 2 sc (36 sts).\nRound 6: 1 sc in each st (36 sts).\nRounds 6-9: 1 sc in each st (30 sts).\nRound 10: 1 sc, *4 sc, 2 sc in next st* six times (36 sts).\nRounds 11-13: 1 sc in each st (36 sts).\nRound 14: *4 sc, sc2tog* six times (30 sts).\nRound 15: 1 sc in each st (30 sts).\nRound 16: *3 sc, sc2tog* six times (24 sts).\nStuff. Insert two 4mm safety eyes between rounds 7 and 8, with 6 sts in between the eyes.\nRound 17: *2 sc, sc2tog* six times (18 sts).\nRound 18: *1 sc, sc2tog* x6 (12 sts).\nRound 19: *sc2tog* six times (6 sts).\nFinish off in the round, close opening and bury the tail." },
+      { title: "Muzzle", text: "Using white yarn, work 6 sc in an adjustable ring (6 sts).\nRound 1: 2 sc in each st (12 sts).\nRound 2: *2 sc, 2 sc in next st* x4 (16 sts).\nRound 3: *2 sc, 2 sc in next st* (8 sts).\nInvisible finish off, leaving a tail for sewing. Using black embroidery thread, embroider a triangular nose and mouth. Stuff lightly, and sew to the body between rounds 5-9." },
+      { title: "Arm (make 2)", text: "Using brown yarn, work 6 sc in an adjustable ring (6 sts).\nRounds 2-4: 1 sc in each st (6 sts).\nDo not stuff. Finish off, leaving a tail for sewing. Flatten, and sew the arms to the middle of the body." },
+      { title: "Leg (make 2)", text: "Using brown yarn, work 6 sc in an adjustable ring (6 sts).\nRound 1: *2 sc, 2 sc in next st* twice (8 sts).\nRounds 3 and 4: 1 sc in each st (8 sts).\nInvisible finish off, leaving a tail for sewing. Stuff tightly and sew the legs to the bottom of the body." },
+      { title: "Ear (make 2)", text: "Using white yarn, work 4 sc in an adjustable ring (4 sts).\nRound 1: switch to brown yarn.\nRound 2: *2 sc, 2 sc in next st* twice (6 sts).\nDo not stuff. Finish off, leaving a tail for sewing. Flatten into triangle shape and sew to the body between rounds 2-8." },
+      { title: "Face Markings", text: "Small face marking (make 2): Using white yarn, make 3 ch.\nRow 1: 1 sc in second ch from hook, 1 sc (2 sts).\nInvisible finish off, leaving a tail for sewing. Sew between the ears, between rounds 4 and 5.\n\nLarge face marking (make 2): Using white yarn, make 5 ch.\nRow 1: 1 hdc in second ch from hook, 4 sc (4 sts).\nInvisible finish off, leaving a tail for sewing. Sew to the left and right sides of the face, level with the eyes." }
+    ]
+  },
+  {
+    id: 27,
+    name: "White Bunny",
+    category: "Amigurumi",
+    difficulty: "Beginner",
+    description: "A soft, cuddly white bunny with long floppy ears made with plush chenille yarn. Features simple construction with adorable results.",
+    estimatedTime: "6-12 hours",
+    hookSize: "4.0mm (G)",
+    yarnWeight: "Bulky",
+    yarnType: "Chenille / Velvet yarn (white, pink)",
+    emoji: "🐇",
+    color: "#F5F5F0",
+    images: [
+      "Amigurumi Designs/White Bunny/1000030987.jpg"
+    ],
+    materials: [
+      { item: "Chenille/velvet yarn — white", quantity: "200g" },
+      { item: "Chenille/velvet yarn — pink (for inner ears)", quantity: "small amount" },
+      { item: "4.0mm crochet hook", quantity: "1" },
+      { item: "Safety eyes 10mm", quantity: "2" },
+      { item: "Polyester stuffing", quantity: "medium bag" },
+      { item: "Yarn needle", quantity: "1" },
+      { item: "Stitch markers", quantity: "2" },
+      { item: "Pink embroidery thread", quantity: "small amount" }
+    ],
+    abbreviations: [
+      { abbr: "sc", meaning: "Single crochet" },
+      { abbr: "inc", meaning: "Increase (2 sc in one stitch)" },
+      { abbr: "dec", meaning: "Invisible decrease" },
+      { abbr: "MR", meaning: "Magic ring" },
+      { abbr: "ch", meaning: "Chain" },
+      { abbr: "sl st", meaning: "Slip stitch" }
+    ],
+    steps: [
+      { title: "Head", text: "Using white yarn:\nR1: 6 sc in MR (6)\nR2: inc x6 (12)\nR3: [sc, inc] x6 (18)\nR4: [2 sc, inc] x6 (24)\nR5: [3 sc, inc] x6 (30)\nR6: [4 sc, inc] x6 (36)\nR7: 7 sc, inc (×2) (38)\nR8-R13: sc around\nInsert safety eyes between rounds 10 and 11, roughly 7-8 stitches apart.\nR14: [3 sc, dec] x7, 3 sc (31)\nR15: [3 sc, dec], [sc, dec] x3, [3 sc, dec] x3, 1 sc (24)\nR16: [2 sc, dec] around (18)\nStuff firmly.\nR17: [sc, dec] around (12)\nR18: dec x6 (6). FO, close." },
+      { title: "Body", text: "Using white yarn:\nR1: 6 sc in MR (6)\nR2: inc x6 (12)\nR3: [sc, inc] x6 (18)\nR4: [2 sc, inc] x6 (24)\nR5: [3 sc, inc] x6 (30)\nR6: [4 sc, inc] x6 (36)\nR7-R15: sc around (36)\nR16: [4 sc, dec] x6 (30)\nR17: [3 sc, dec] x6 (24)\nStuff firmly.\nR18: [2 sc, dec] x6 (18)\nLeave open for sewing to head." },
+      { title: "Ears (make 2)", text: "Using white yarn:\nR1: 6 sc in MR (6)\nR2: [sc, inc] x3 (9)\nR3: [2 sc, inc] x3 (12)\nR4-R5: sc around (12)\nR6: sc, inc, [3 sc, inc] x2, 2 sc (15)\nR7-R17: sc around (15)\nR18: [3 sc, dec] x3 (12)\nR19: sc around (12)\nDo not stuff. Flatten and sew to top of head.\nIf you prefer longer ears you can add extra rows.\n\nOptional inner ear: work R1-R3 in pink yarn, sew onto ear front." },
+      { title: "Arms (make 2)", text: "Using white yarn:\nR1: 6 sc in MR (6)\nR2: inc x6 (12)\nR3-R9: sc around (12)\nR10: [sc, dec] x4 (8)\nStuff lightly. Flatten and sew to body." },
+      { title: "Legs (make 2)", text: "Using white yarn:\nR1: 6 sc in MR (6)\nR2: inc x6 (12)\nR3: [sc, inc] x6 (18)\nR4-R6: sc around (18)\nR7: [sc, dec] x6 (12)\nR8-R10: sc around (12)\nStuff. FO, leave tail for sewing to body." },
+      { title: "Tail & Assembly", text: "Tail: 6 sc in MR, inc x6 (12), sc 2 rounds, dec x6 (6). FO, stuff lightly.\n\nAssembly:\n1. Sew head to body.\n2. Sew ears to top of head.\n3. Sew arms to sides of body.\n4. Sew legs to bottom of body.\n5. Sew tail to back.\n6. Embroider nose with pink thread in a Y shape.\n7. Weave in all ends.\n\nNotes: Himalayan Dolphin Baby yarn or similar chenille yarn recommended for the body. Use a magic ring (MR) for neat circles." }
+    ]
+  },
+  {
+    id: 28,
+    name: "Essential Beach Bag",
+    category: "Wearables",
+    difficulty: "Intermediate",
+    description: "A stylish and practical beach bag crocheted with recycled ribbon and metallic ribbon yarn. Features a sturdy construction perfect for summer outings.",
+    estimatedTime: "12+ hours",
+    hookSize: "6.0mm (J)",
+    yarnWeight: "Aran",
+    yarnType: "Paintbox Yarns Recycled Ribbon + Metallic Ribbon",
+    emoji: "👜",
+    color: "#E8C170",
+    credit: "Paintbox Yarns / LoveCrafts",
+    creditUrl: "https://www.lovecrafts.com/en-gb/p/essential-beach-bag-free-crochet-pattern-in-paintbox-yarns-recycled-ribbon-and-metallic-ribbon-downloadable-pdf",
+    images: [
+      "Wearables/Beach Bag/b549c4dc-9000-4be6-8eb5-e7fd5b958238.jpg_0_-_832x832.avif"
+    ],
+    materials: [
+      { item: "Paintbox Yarns Recycled Ribbon (main color)", quantity: "3-4 balls" },
+      { item: "Paintbox Yarns Metallic Ribbon (accent)", quantity: "1-2 balls" },
+      { item: "6.0mm (J) crochet hook", quantity: "1" },
+      { item: "Tapestry needle", quantity: "1" },
+      { item: "Stitch markers", quantity: "2" }
+    ],
+    abbreviations: [
+      { abbr: "ch", meaning: "Chain" },
+      { abbr: "sc", meaning: "Single crochet" },
+      { abbr: "dc", meaning: "Double crochet" },
+      { abbr: "hdc", meaning: "Half double crochet" },
+      { abbr: "sl st", meaning: "Slip stitch" },
+      { abbr: "inc", meaning: "Increase" }
+    ],
+    steps: [
+      { title: "About This Pattern", text: "This is a downloadable PDF pattern from Paintbox Yarns / LoveCrafts. The full instructions are in the PDF file included with this pattern.\n\nThe bag is worked in the round from the base up, using recycled ribbon yarn for the body and metallic ribbon for accent stripes.\n\nRefer to the PDF pattern file for complete row-by-row instructions." },
+      { title: "Construction Overview", text: "1. Work the oval base in rounds using chain and single crochet increases.\n2. Build up the sides by working in continuous rounds.\n3. Add accent stripes with the metallic ribbon yarn.\n4. Create handles by chaining across gaps at the top.\n5. Finish with a border round for a neat edge.\n\nSee the full PDF pattern for detailed instructions, stitch counts, and finishing details." }
+    ]
+  },
+  {
+    id: 29,
+    name: "Easy Crochet Raglan Sweater",
+    category: "Wearables",
+    difficulty: "Beginner",
+    description: "A beginner-friendly sweater worked seamlessly from the top down in raglan construction using simple double crochet stitches. Beautiful colour transitions with Mandala Ombre yarn. Sizes XS to 5X.",
+    estimatedTime: "12+ hours",
+    hookSize: "6.0mm (J)",
+    yarnWeight: "Worsted",
+    yarnType: "Lion Brand Mandala Ombre (100% Acrylic)",
+    emoji: "🧶",
+    color: "#C48B9F",
+    credit: "MJ's Off The Hook Designs",
+    creditUrl: "https://www.mjsoffthehookdesigns.com/easy-crochet-raglan-sweater/",
+    images: [
+      "Wearables/Raglan Jumper/2-10.jpg",
+      "Wearables/Raglan Jumper/2-11.jpg",
+      "Wearables/Raglan Jumper/3-9.webp"
+    ],
+    materials: [
+      { item: "Lion Brand Mandala Ombre — Worsted #4", quantity: "2-5 skeins (see size chart)" },
+      { item: "US H/8 (5mm) crochet hook (for ribbing)", quantity: "1" },
+      { item: "US J/10 (6mm) crochet hook (for body)", quantity: "1" },
+      { item: "Tapestry needle", quantity: "1" },
+      { item: "Stitch markers", quantity: "4" },
+      { item: "Scissors", quantity: "1" },
+      { item: "Measuring tape", quantity: "1" }
+    ],
+    abbreviations: [
+      { abbr: "ch", meaning: "Chain" },
+      { abbr: "sc", meaning: "Single crochet" },
+      { abbr: "dc", meaning: "Double crochet" },
+      { abbr: "hdc", meaning: "Half double crochet" },
+      { abbr: "sl st", meaning: "Slip stitch" },
+      { abbr: "V-st", meaning: "V-stitch: (1 dc, ch 1, 1 dc) in same stitch" },
+      { abbr: "BLO", meaning: "Back loop only" },
+      { abbr: "dc2tog", meaning: "Double crochet 2 together (decrease)" },
+      { abbr: "rev sl st", meaning: "Reverse slip stitch" },
+      { abbr: "sk", meaning: "Skip" },
+      { abbr: "pm", meaning: "Place marker" },
+      { abbr: "beg", meaning: "Beginning" },
+      { abbr: "rep", meaning: "Repeat" },
+      { abbr: "WS/RS", meaning: "Wrong side / Right side" }
+    ],
+    steps: [
+      { title: "Gauge & Sizing", text: "Body gauge: 13 sts and 8 rounds = 4\" in dc with 6mm hook.\nRibbing gauge: 8.5 sts and 8.5 rows = 2\" in sc BLO with 5mm hook.\n\nSizes: XS (S, M, L, XL, 2X, 3X, 4X, 5X)\nCollar rows: 84 (84, 84, 84, 84, 84, 84, 84, 84)\nYoke rounds: 12 (15, 18, 21, 24, 27, 30, 33, 35)" },
+      { title: "Collar", text: "With 5mm hook:\nRow 1 (WS): Ch 7, 1 sc in 2nd ch from hook, 1 sc in each ch across, turn — 6 sts.\nRow 2 (RS): Ch 1, 1 sc in BLO of each st across, turn — 6 sts.\nRows 3-84: Rep Row 2.\nAfter final row, ch 1, fold collar RS facing and sl st first and last rows together (work through the BLO). Flip collar so seam is inside." },
+      { title: "Yoke", text: "Setup Round: Ch 1, work sc sts evenly around collar (1 st/row), sl st in first sc to join — 84 sts. Change to 6mm hook.\n\nRound 1: (Ch 3, 1 dc in first st) (beg V-st made), 1 dc in each of next 17 sts (right sleeve), V-st in next st, 1 dc in each of next 23 sts (front), V-st in next st, 1 dc in each of next 17 sts (left sleeve), V-st in next st, 1 dc in each of next 23 sts (back), sl st in V-st to join — 88 sts.\n\nRound 2: Beg V-st in ch-sp, *1 dc in each st across to V-st, V-st in V-st; rep from * around omitting last V-st, sl st in V-st to join — 96 sts.\n\nRounds 3-12 (15, 18, 21, 24, 27, 30, 33, 35): Rep Round 2. Each section increases by 2 sts per round (8 sts total per round)." },
+      { title: "Separate Body & Sleeves", text: "Ch 4 (4, 4, 4, 4, 4, 4, 6, 8) underarm chs, sk over sleeve section to next V-st, sl st in V-st to join and fasten off. Skip over front section, put slip knot on hook, join yarn in next V-st with sl st, ch 4 (4, 4, 4, 4, 4, 4, 6, 8) underarm chs, sk over next sleeve section, join yarn in next V-st with sl st and fasten off." },
+      { title: "Body", text: "Work in continuous rounds; mark first st each round.\n\nRound 1: Put slip knot on 6mm hook, join yarn in 3rd (3rd, 3rd, 3rd, 3rd, 3rd, 3rd, 4th, 5th) ch with sl st, 1 dc in same ch, 1 dc in each ch and st around — 102 (114, 126, 138, 150, 162, 174, 190, 202) sts.\n\nRound 2: 1 dc in first st (pm), 1 dc in each st around.\n\nRounds 3-19: Rep Round 2. Last round work 1 hdc in last st. Adjust length as desired (band adds ~2 inches).\n\nRound 20: 1 sc in each st around, sl st in first sc to join." },
+      { title: "Body Band", text: "Band is joined as you go to the body edge. Use 5mm hook.\n\nRow 1: Ch 9, 1 sc in 2nd ch from hook and each ch across, sk first st at body edge, sl st in next 2 sts (body edge), turn — 8 sts.\nRow 2: Sk sl sts, 1 sc in BLO of each st across, turn — 8 sts.\nRow 3: Ch 1, 1 sc in BLO of each st across, sl st in next 2 sts (body edge), turn — 8 sts.\n\nRows 4-102 (114, 126, 138, 150, 162, 174, 190, 202): Rep Rows 2 & 3 ending on Row 2. In last row, ch 1, with RS facing sl st band together, fasten off and weave in ends." },
+      { title: "Sleeves", text: "Round 1: Leave long tail, put slip knot on 6mm hook, sk first 2 (2, 2, 2, 2, 2, 2, 3, 4) chs of underarm, join yarn in 3rd ch, ch 2, work 1 dc in same ch and next chs, work 1 dc in each st around — 45 (51, 57, 63, 68, 74, 80, 89, 95) sts.\n\nRound 2: Ch 2, dc2tog across first 2 sts, 1 dc in each st around, rev sl st to join.\n\nXS-L: Alternate decrease rounds and plain rounds through Round 30.\nXL-5X: Decrease every round through Round 30.\n\nRound 31 (all sizes): With 5mm hook, *1 sc, sc2tog; rep from * around, sl st to join." },
+      { title: "Cuff & Finishing", text: "Cuff is joined as you go to the sleeve edge. Use 5mm hook.\n\nRow 1: Ch 9, 1 sc in 2nd ch from hook and each ch across, sk first st at sleeve edge, sl st in next 2 sts, turn — 8 sts.\nRow 2: Sk sl sts, 1 sc in BLO of each st across, turn — 8 sts.\nRow 3: Ch 1, 1 sc in BLO of each st across, sl st in next 2 sts, turn — 8 sts.\n\nRepeat Rows 2 & 3 to end. In last row, ch 1, with RS facing sl st cuff together, fasten off.\n\nRepeat for second sleeve. Weave in all ends.\n\nVideo tutorial: https://youtu.be/iIkaKTLH5O8" }
+    ]
+  },
+  {
+    id: 30,
+    name: "Two-Tone Raglan Sweater",
+    category: "Wearables",
+    difficulty: "Intermediate",
+    description: "A stylish two-tone raglan sweater worked top-down with contrasting colours on the yoke and body. Features front/back post ribbing and a modern colour-block design.",
+    estimatedTime: "12+ hours",
+    hookSize: "6.0mm (J)",
+    yarnWeight: "Worsted",
+    yarnType: "Lion Brand Wool Ease (Forest Heather + Natural Heather)",
+    emoji: "👚",
+    color: "#2C6E49",
+    credit: "Viv Crochets",
+    creditUrl: "https://vivcrochets.com/two-tone-raglan/",
+    images: [
+      "Wearables/Two-Tone Raglan Sweater/Screenshot 2026-04-05 124545.png",
+      "Wearables/Two-Tone Raglan Sweater/Screenshot 2026-04-05 124631.png"
+    ],
+    materials: [
+      { item: "Lion Brand Wool Ease — Color A (Forest Heather)", quantity: "280g" },
+      { item: "Lion Brand Wool Ease — Color B (Natural Heather)", quantity: "110g" },
+      { item: "6mm Clover Amour crochet hook", quantity: "1" },
+      { item: "Yarn needle", quantity: "1" },
+      { item: "Scissors", quantity: "1" }
+    ],
+    abbreviations: [
+      { abbr: "ch", meaning: "Chain" },
+      { abbr: "sl st", meaning: "Slip stitch" },
+      { abbr: "dc", meaning: "Double crochet" },
+      { abbr: "st", meaning: "Stitch" },
+      { abbr: "sp", meaning: "Space" },
+      { abbr: "rep", meaning: "Repeat" },
+      { abbr: "dec", meaning: "Decrease (dc2tog)" },
+      { abbr: "fpdc", meaning: "Front post double crochet" },
+      { abbr: "bpdc", meaning: "Back post double crochet" },
+      { abbr: "sk", meaning: "Skip" }
+    ],
+    steps: [
+      { title: "Gauge & Notes", text: "Gauge: 9 rows of 15 double crochets = 10 x 10cm square.\n\nNotes:\n• Written in US crochet terms.\n• The ch 2 at the beginning of each round does NOT count as a dc.\n• Place decreases at the top of the sleeve to prevent extra fabric at the underarm.\n• The round before ribbing must have an even number of stitches.\n• Pull all loose ends to inside of sweater and weave to hide." },
+      { title: "Yoke", text: "Foundation: With Color A, slipknot, ch 100 (or however long for neck hole — must be a multiple of 4). Untwist foundation ch and sl st to first ch.\n\nRound 1: ch 2, rep (dc 25, ch 1) four times around, sl st (100).\n\nRounds 2-15: ch 2, turn, dc in ch1-sp below, *dc along side of square until next ch1-sp, (dc, ch 1, dc) in ch1-sp,* rep between ** around, skipping last dc for last ch1-sp, sl st.\n\nEach round increases by 8 sts: (108, 116, 124, 132, 140, 148, 156, 164, 172, 180, 188, 196, 204, 212).\n\nPlace yoke over head — when corners reach at least a couple inches past your underarm, move on to splitting." },
+      { title: "Splitting the Yoke", text: "With yoke laying flat, pinch fabric at either side of the square opening and lift. The 2 corners on the left and 2 on the right will line up together.\n\nRound 16: ch 2, turn, *dc in ch1-sp below and along side of square until next ch1-sp, dc in ch1-sp below, ch 4 (or desired extra width), sk next side of square until next ch1-sp,* rep between ** once, sl st.\n\nNote: The chains should be the same number and will add extra length to the sleeve and twice that length for the body." },
+      { title: "Sleeves", text: "Round 1: turn, sl st 2 (half the number of ch from splitting), ch 2, dc in next ch and across ch, dc2 across side of round 15, dc in ch1-sp below and across half of sleeve, dec, dc across rest of sleeve, dc in ch1-sp below, dc2 across side of round 15, dc across first half of ch, sl st (58).\n\nAfter turning, body opening should be below the chain, sleeve opening above.\n\nRound 2: ch 2, turn, dc around, sl st.\nRound 3: ch 2, turn, dc around half of sleeve, dec, dc around rest of sleeve, sl st (57).\n\nRounds 4-38: Rep rounds 2-3 until it reaches your wrist (every odd round has 1 less st).\n\nLast round before ribbing must have an even number of sts.\nRounds 39-41: ch 2, turn, rep (fpdc, bpdc) around, sl st (40). Fasten off.\n\nFor second sleeve, attach Color A to middle of other chain and repeat." },
+      { title: "Collar Ribbing", text: "Attach Color A to dc to the right of ch1-sp of seam.\n\nRound 1: ch 2, *fpdc2tog the 2 st to right and left of ch1-sp, rep (bpdc, fpdc) until 1 st before next ch1-sp,* rep between **, sl st (96).\n\nNote: If the side of your square has an even number of sts, the second and fourth dec will be a bpdc2tog.\n\nRounds 2-3: ch 2, turn, rep (fpdc, bpdc) around, sl st." },
+      { title: "Body", text: "Attach Color B to the middle of the chain from splitting the yoke, on the underside of the ch.\n\nRounds 1-20: ch 2, turn, dc around, sl st (114).\n\nRepeating rounds without decreases makes the body fall straight. To taper inwards, alternate decrease rounds (dec twice, once on each side) with regular rounds. Space out decrease rounds for slower taper.\n\nLast round before ribbing must have an even number of sts.\n\nRounds 21-23: ch 2, turn, rep (fpdc, bpdc) around, sl st." },
+      { title: "Finishing", text: "Fasten off.\n\nDouble knot all loose ends and pull them to the inside of the sweater to hide.\nWeave in all loose ends securely.\n\nYour two-tone raglan sweater is complete!" }
+    ]
   }
 ];
 
@@ -1404,7 +1957,7 @@ function loadState() {
     const saved = localStorage.getItem(STATE_KEY);
     if (saved) return JSON.parse(saved);
   } catch (e) { console.warn('Failed to load state:', e); }
-  return { favorites: [], projects: [], materialOwnership: {} };
+  return { favorites: [], projects: [], materialOwnership: {}, customEquipment: [] };
 }
 
 function saveState() {
@@ -1419,6 +1972,7 @@ let appState = loadState();
 if (!Array.isArray(appState.favorites)) appState.favorites = [];
 if (!Array.isArray(appState.projects)) appState.projects = [];
 if (!appState.materialOwnership) appState.materialOwnership = {};
+if (!Array.isArray(appState.customEquipment)) appState.customEquipment = [];
 
 /* ----- Helper Functions ----- */
 
@@ -1522,7 +2076,7 @@ navBtns.forEach(btn => {
     /* Render the target page */
     if (target === 'favorites') renderFavorites();
     else if (target === 'projects') renderProjects();
-    else if (target === 'materials') renderMaterials();
+    else if (target === 'materials') { renderEquipment(); renderMaterials(); }
     else if (target === 'browse') renderBrowse();
   });
 });
@@ -1702,6 +2256,104 @@ function renderProjects() {
   }).join('');
 }
 
+/* ----- Row Counter ----- */
+function getRowCount(patternId) {
+  const proj = getProject(patternId);
+  return proj ? (proj.rowCount || 0) : 0;
+}
+
+function updateRowCount(patternId, delta) {
+  const proj = getProject(patternId);
+  if (!proj) return;
+  if (!proj.rowCount) proj.rowCount = 0;
+  proj.rowCount = Math.max(0, proj.rowCount + delta);
+  saveState();
+  openPattern(patternId);
+}
+
+function resetRowCount(patternId) {
+  const proj = getProject(patternId);
+  if (!proj) return;
+  proj.rowCount = 0;
+  saveState();
+  openPattern(patternId);
+}
+
+function updateRowLabel(patternId, label) {
+  const proj = getProject(patternId);
+  if (!proj) return;
+  proj.rowLabel = label;
+  saveState();
+}
+
+/* ----- My Equipment ----- */
+function showEquipmentForm(editIndex) {
+  const isEdit = editIndex !== undefined;
+  const item = isEdit ? appState.customEquipment[editIndex] : { name: '', quantity: '' };
+  const formEl = document.getElementById('equipmentForm');
+  formEl.style.display = 'block';
+  formEl.innerHTML = `
+    <div class="equipment-form">
+      <input type="text" id="equipName" placeholder="Item name (e.g. 4mm hook, stitch markers)" value="${item.name.replace(/"/g, '&quot;')}">
+      <input type="text" id="equipQty" placeholder="Quantity or details (e.g. 2, set of 10)" value="${item.quantity.replace(/"/g, '&quot;')}">
+      <div class="equipment-form-actions">
+        <button class="btn-cancel" onclick="hideEquipmentForm()">Cancel</button>
+        <button class="btn-save" onclick="saveEquipmentItem(${isEdit ? editIndex : -1})">${isEdit ? 'Update' : 'Add'}</button>
+      </div>
+    </div>`;
+  document.getElementById('equipName').focus();
+}
+
+function hideEquipmentForm() {
+  const formEl = document.getElementById('equipmentForm');
+  formEl.style.display = 'none';
+  formEl.innerHTML = '';
+}
+
+function saveEquipmentItem(editIndex) {
+  const name = document.getElementById('equipName').value.trim();
+  const quantity = document.getElementById('equipQty').value.trim();
+  if (!name) return;
+  if (editIndex >= 0) {
+    appState.customEquipment[editIndex] = { name, quantity };
+  } else {
+    appState.customEquipment.push({ name, quantity });
+  }
+  saveState();
+  hideEquipmentForm();
+  renderEquipment();
+}
+
+function deleteEquipmentItem(index) {
+  appState.customEquipment.splice(index, 1);
+  saveState();
+  renderEquipment();
+}
+
+function renderEquipment() {
+  const listEl = document.getElementById('equipmentList');
+  const emptyEl = document.getElementById('equipmentEmpty');
+  if (appState.customEquipment.length === 0) {
+    listEl.innerHTML = '';
+    emptyEl.style.display = 'block';
+    return;
+  }
+  emptyEl.style.display = 'none';
+  listEl.innerHTML = appState.customEquipment.map((item, i) => `
+    <div class="equipment-card">
+      <div class="equipment-item">
+        <div class="equipment-item-info">
+          <div class="equipment-item-name">${item.name}</div>
+          ${item.quantity ? `<div class="equipment-item-qty">${item.quantity}</div>` : ''}
+        </div>
+        <div class="equipment-item-actions">
+          <button class="btn-edit" onclick="showEquipmentForm(${i})">Edit</button>
+          <button class="btn-delete" onclick="deleteEquipmentItem(${i})">Delete</button>
+        </div>
+      </div>
+    </div>`).join('');
+}
+
 /* ----- Materials Page ----- */
 function renderMaterials() {
   const container = document.getElementById('materialsList');
@@ -1871,6 +2523,18 @@ function openPattern(patternId) {
             <option value="finished" ${proj.status === 'finished' ? 'selected' : ''}>Finished</option>
           </select>
         </div>
+        <h3>🔢 Row Counter</h3>
+        <div class="row-counter">
+          <div class="row-counter-display">${proj.rowCount || 0}</div>
+          <div class="row-counter-controls">
+            <button class="row-counter-btn minus" onclick="event.stopPropagation(); updateRowCount(${patternId}, -1);" ${(proj.rowCount || 0) === 0 ? 'disabled' : ''}>-</button>
+            <button class="row-counter-btn plus" onclick="event.stopPropagation(); updateRowCount(${patternId}, 1);">+</button>
+            <button class="row-counter-reset" onclick="event.stopPropagation(); if(confirm('Reset counter to 0?')) resetRowCount(${patternId});">Reset</button>
+          </div>
+          <div class="row-counter-label" style="margin-top:10px;">
+            <input type="text" placeholder="Label (e.g. Body Round, Sleeve Row)" value="${(proj.rowLabel || '').replace(/"/g, '&quot;')}" onblur="updateRowLabel(${patternId}, this.value)">
+          </div>
+        </div>
         <h3>📝 Personal Notes</h3>
         <textarea class="notes-area" placeholder="Add your notes here... (yarn colors, modifications, row count reminders...)"
           onblur="updateNotes(${patternId}, this.value)">${proj.notes || ''}</textarea>
@@ -1904,7 +2568,7 @@ function closeModal() {
   if (activePage === 'page-browse') renderBrowse();
   else if (activePage === 'page-favorites') renderFavorites();
   else if (activePage === 'page-projects') renderProjects();
-  else if (activePage === 'page-materials') renderMaterials();
+  else if (activePage === 'page-materials') { renderEquipment(); renderMaterials(); }
 }
 
 /* Close modal on overlay click */
